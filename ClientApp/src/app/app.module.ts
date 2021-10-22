@@ -44,7 +44,8 @@ import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
     { path: 'fetch-data', component: FetchDataComponent },
     { path: 'import-invoice-xml', component: ImportInvoiceXMLComponent },
 ], { relativeLinkResolution: 'legacy' }),
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    NgbModule
   ],
   providers: [],
   bootstrap: [AppComponent]
