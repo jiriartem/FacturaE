@@ -39,11 +39,11 @@ import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
     HttpClientModule,
     FormsModule,
     RouterModule.forRoot([
-      { path: '', component: HomeComponent, pathMatch: 'full' },
-      { path: 'counter', component: CounterComponent },
-      { path: 'fetch-data', component: FetchDataComponent },
-      { path: 'import-invoice-xml', component: ImportInvoiceXMLComponent },
-    ]),
+    { path: '', component: HomeComponent, pathMatch: 'full' },
+    { path: 'counter', component: CounterComponent },
+    { path: 'fetch-data', component: FetchDataComponent },
+    { path: 'import-invoice-xml', component: ImportInvoiceXMLComponent },
+], { relativeLinkResolution: 'legacy' }),
     ReactiveFormsModule
   ],
   providers: [],
