@@ -1,4 +1,7 @@
 import { Component } from '@angular/core';
+import { HttpClient, HttpEvent, HttpErrorResponse, HttpEventType } 
+         from  '@angular/common/http';  
+import { map } from  'rxjs/operators';
 
 @Component({
   selector: 'app-import-invoice-xml-component',
@@ -10,5 +13,5 @@ export class ImportInvoiceXMLComponent {
 
   public importXML() {
     //Load XML FILE
-  }
+  }  
 }

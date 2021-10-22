@@ -11,6 +11,15 @@ import { CounterComponent } from './counter/counter.component';
 import { FetchDataComponent } from './fetch-data/fetch-data.component';
 import { ImportInvoiceXMLComponent } from './import-invoice-xml/import-invoice-xml.component';
 
+import { UploadDataComponent } from './upload-data/upload-data.component';
+import { UploadFileComponent } from './upload-data/components/upload-file/upload-file.component';
+import { ReactiveFormsModule } from '@angular/forms';
+import { DataResumeComponent } from './upload-data/components/data-resume/data-resume.component';
+import { SuccessComponent } from './upload-data/components/success/success.component';
+import { ErrorComponent } from './upload-data/components/error/error.component';
+
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+
 @NgModule({
   declarations: [
     AppComponent,
@@ -18,7 +27,12 @@ import { ImportInvoiceXMLComponent } from './import-invoice-xml/import-invoice-x
     HomeComponent,
     CounterComponent,
     FetchDataComponent,
-    ImportInvoiceXMLComponent
+    ImportInvoiceXMLComponent,
+    UploadDataComponent,
+    UploadFileComponent,
+    DataResumeComponent,
+    SuccessComponent,
+    ErrorComponent
   ],
   imports: [
     BrowserModule.withServerTransition({ appId: 'ng-cli-universal' }),
@@ -29,7 +43,8 @@ import { ImportInvoiceXMLComponent } from './import-invoice-xml/import-invoice-x
       { path: 'counter', component: CounterComponent },
       { path: 'fetch-data', component: FetchDataComponent },
       { path: 'import-invoice-xml', component: ImportInvoiceXMLComponent },
-    ])
+    ]),
+    ReactiveFormsModule
   ],
   providers: [],
   bootstrap: [AppComponent]
