@@ -20,6 +20,14 @@ import { ErrorComponent } from './upload-data/components/error/error.component';
 
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 
+/*< Ng -Wizard*/
+import { NgWizardModule, NgWizardConfig, THEME } from 'ng-wizard';
+
+const ngWizardConfig: NgWizardConfig = {
+  theme: THEME.default
+};
+/* Ng -Wizard >*/
+
 @NgModule({
   declarations: [
     AppComponent,
@@ -43,9 +51,10 @@ import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
     { path: 'counter', component: CounterComponent },
     { path: 'fetch-data', component: FetchDataComponent },
     { path: 'import-invoice-xml', component: ImportInvoiceXMLComponent },
-], { relativeLinkResolution: 'legacy' }),
+    ],    { relativeLinkResolution: 'legacy' }),
     ReactiveFormsModule,
     NgbModule
+    ,NgWizardModule.forRoot(ngWizardConfig)
   ],
   providers: [],
   bootstrap: [AppComponent]
