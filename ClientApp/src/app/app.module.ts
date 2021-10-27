@@ -20,6 +20,10 @@ import { ErrorComponent } from './upload-data/components/error/error.component';
 
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 
+import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
+import { TranslateHttpLoader } from '@ngx-translate/http-loader';
+import { HttpClient } from '@angular/common/http';
+
 /*< Ng -Wizard*/
 import { NgWizardModule, NgWizardConfig, THEME } from 'ng-wizard';
 
@@ -55,8 +59,20 @@ const ngWizardConfig: NgWizardConfig = {
     ReactiveFormsModule,
     NgbModule
     ,NgWizardModule.forRoot(ngWizardConfig)
+    ,TranslateModule.forRoot({
+      loader: {
+        provide: TranslateLoader,
+        useFactory: httpTranslateLoader,
+        deps: [HttpClient]
+      }
+    })
   ],
   providers: [],
   bootstrap: [AppComponent]
 })
 export class AppModule { }
+
+// AOT compilation support
+export function httpTranslateLoader(http: HttpClient) {
+  return new TranslateHttpLoader(http);
+}
