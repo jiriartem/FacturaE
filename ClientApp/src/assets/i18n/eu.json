@@ -1,3 +1,11 @@
-{
-    "Sitetitle": "FacturaE: Egoitza elektronikoa"
+{    
+    "Anterior": "Aurrekoa",
+    "Ayuda" :"Laguntza",
+    "Inicio": "Hasiera",
+    "Factura" : "Egoitza",
+    "FacturaActual" : "Egoitza",    
+    "Finalizado": "Amaituta",
+    "Finalizar": "Amaitu",   
+    "Siguiente": "Hurrengoa", 
+    "Sitetitle": "FacturaE - Egoitza elektronikoa"
 }

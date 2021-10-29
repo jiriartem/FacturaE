@@ -1,3 +1,11 @@
-{
-    "Sitetitle": "FacturaE: Factura Electrónica"
+{    
+    "Anterior": "Anterior",
+    "Ayuda": "Ayuda",
+    "Inicio": "Inicio",
+    "Factura" : "Factura",
+    "FacturaActual" : "Factura",
+    "Finalizado": "Finalizado",
+    "Finalizar": "Finalizar",    
+    "Siguiente": "Siguiente",
+    "Sitetitle": "FacturaE - Factura Electrónica"
 }

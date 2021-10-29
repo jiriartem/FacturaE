@@ -4,13 +4,18 @@ import { HttpClient, HttpEvent, HttpErrorResponse, HttpEventType }
 import { map } from  'rxjs/operators';
 import { of } from 'rxjs';
 import { NgWizardConfig, NgWizardService, StepChangedArgs, StepValidationArgs, STEP_STATE, THEME } from 'ng-wizard';
+import { TranslateService } from '@ngx-translate/core';
+import { $ } from 'protractor';
+
+var next:string;
 
 @Component({
   selector: 'app-home',
   templateUrl: './home.component.html',
 })
 
-export class HomeComponent implements OnInit {  
+export class HomeComponent implements OnInit {    
+
   stepStates = {
     normal: STEP_STATE.normal,
     disabled: STEP_STATE.disabled,
@@ -23,15 +28,19 @@ export class HomeComponent implements OnInit {
     theme: THEME.arrows,
     toolbarSettings: {
       toolbarExtraButtons: [
-        { text: 'Finish', class: 'btn btn-info', event: () => { alert("Finished!!!"); } }
+        { text: this.translate.instant('Finalizar')
+        , class: 'btn btn-info fa fa-download', event: () => { alert(this.translate.instant('Finalizar')); } }
       ],
-    }
+    },
+    lang: { next: this.translate.instant('Siguiente'), previous: this.translate.instant('Anterior')}
   };
 
-  constructor(private ngWizardService: NgWizardService) {
+  constructor(private ngWizardService: NgWizardService, private translate: TranslateService) {
+   
   }
  
   ngOnInit() {
+    
   }
  
   showPreviousStep(event?: Event) {
