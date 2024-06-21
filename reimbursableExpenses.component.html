@@ -1,0 +1,84 @@
+<ng-container [formGroup]="reimbursableExpensesFormGroup">                                                               
+   <ng-container formGroupName="ReimbursableExpenses">
+      <table class="table table-sm table-bordered">
+         <thead [hidden]="(NsGet.reimbursableExpenseLength() == 0)">
+            <tr>
+               <th class="col-md-4">{{'InvoiceNumber' | translate}}</th>               
+               <th scope="col">{{'InvoiceSeriesCode'| translate}}</th>            
+               <th scope="col">{{'ReimbursableExpensesAmount'| translate}}</th>                         
+               <th scope="col">{{'Delete'| translate}}</th>
+               <th scope="col">{{'Add'| translate}}</th>
+            </tr>
+         </thead>
+         <tbody>
+            <ng-container *ngFor="let reimbursable of NsGet.reimbursableExpensesControls(); let r=index" name="{{formGroupName}}">                                              
+               <ng-container [formGroupName]="r">
+                  <tr>
+                     <th>                                   
+                        <div formGroupName="InvoiceNumber">                           
+                           <input placeholder="{{'InvoiceNumber'| translate}}" formControlName ="_text" class="w-100 text-right">
+                        </div>                                                                                                                                                                              
+                     </th>
+                     <td>                        
+                        <div formGroupName="InvoiceSeriesCode">      
+                           <input placeholder="{{'InvoiceSeriesCode'| translate}}" formControlName ="_text" class="w-100 text-right">
+                        </div>
+                     </td>                     
+                     <td>                                                                        
+                        <div formGroupName="ReimbursableExpensesAmount">      
+                           <input placeholder="{{'ReimbursableExpensesAmount'| translate}}" formControlName ="_text" class="w-100 text-right"
+                              mask="separator.2" thousandSeparator="." [allowNegativeNumbers]="false">
+                        </div>
+                     </td>
+                     <td>
+                        <button type="button" class="btn btn-warning btn-sm" (click)="Nsfg.removeReimbursableExpense(r)">
+                           {{'Delete'| translate}}
+                           <i-bs name="file-minus" width="20" height="20"></i-bs>
+                        </button>
+                     </td>
+                     <td [hidden]="r != (NsGet.reimbursableExpenseLength()-1)">                                                              
+                        <button type="button" class="btn btn-info btn-sm" (click)="Nsfg.addReimbursableExpense()">
+                           {{'Add'| translate}}
+                           <i-bs name="file-plus" width="20" height="20"></i-bs>
+                        </button>                                                    
+                     </td>
+                  </tr>
+                  <tr>
+                     <th rowspan="2" class="align-middle">
+                        <h6>{{'TaxIdentification'| translate}}</h6>
+                     </th>
+                     <th class="align-middle">                        
+                        <div class="text-right">
+                           {{'Seller' | translate}}
+                        </div>
+                     </th>
+                     <td colspan="3">
+                        <taxIdentification formGroupName="ReimbursableExpensesSellerParty" reimbursableExpense="{{r}}" (tooglePersonTyeCode)="personTypeCode=$event" party="ReimbursableExpensesSellerParty"></taxIdentification>
+                     </td>
+                  </tr>
+                  <tr>                     
+                     <th class="align-middle">                        
+                        <div class="text-right">
+                           {{'Buyer' | translate}}
+                        </div>
+                     </th>
+                     <td colspan="3">
+                        <taxIdentification formGroupName="ReimbursableExpensesBuyerParty" reimbursableExpense="{{r}}" (tooglePersonTyeCode)="personTypeCode=$event" party="ReimbursableExpensesBuyerParty"></taxIdentification>
+                     </td>
+                  </tr>
+               </ng-container>
+            </ng-container>
+         </tbody>
+         <tfoot>
+            <tr>               
+               <td colspan="2" [hidden]="NsGet.reimbursableExpenseLength() > 0">
+                  <button type="button" class="btn btn-info btn-sm" (click)="Nsfg.addReimbursableExpense()">
+                     {{'AddReimbursableExpense'| translate}}
+                     <i-bs name="file-plus" width="20" height="20"></i-bs>
+                  </button>
+               </td>
+            </tr>            
+         </tfoot>
+      </table>      
+   </ng-container>
+</ng-container>

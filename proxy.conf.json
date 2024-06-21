@@ -1,0 +1,11 @@
+{
+  "/FacturasFacturaE/*": {
+    "target": "https://gvnetbe12.admon-cfnavarra.es/FacturaElectronica.WsComunicacionFacturaE",
+    "secure": true,
+    "changeOrigin": true,    
+    "pathRewrite": {
+      "^/FacturasFacturaE": ""
+    },
+    "logLevel": "debug"
+  }  
+}

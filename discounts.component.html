@@ -1,0 +1,62 @@
+<ng-container [formGroup]="discountsFormGroup">                                                               
+   <ng-container formGroupName="Discount">
+      <table class="table table-sm table-bordered">
+         <thead [hidden]="(NsGet.itemDiscountLength(l_case) == 0)">
+            <tr>
+               <th scope="col">{{'DiscountReason' | translate}}</th>            
+               <th scope="col">{{'DiscountRate'| translate}}</th>            
+               <th scope="col">{{'DiscountAmount'| translate}}</th>                         
+               <th scope="col">{{'Delete'| translate}}</th>
+               <th scope="col">{{'Add'| translate}}</th>
+            </tr>
+         </thead>
+         <tbody>
+            <ng-container *ngFor="let discount of NsGet.itemDiscountsControls(l_case); let d=index" name="{{formGroupName}}">                                              
+               <ng-container [formGroupName]="d">
+                  <tr>
+                     <th>                        
+                        <div formGroupName="DiscountReason">                           
+                           <textarea placeholder="{{'DiscountReason'| translate}}" formControlName ="_text" class="w-100"></textarea>
+                        </div>                                                                                                                                                                              
+                     </th>
+                     <td>                        
+                        <div formGroupName="DiscountRate">      
+                           <input placeholder="{{'DiscountRate'| translate}}" formControlName ="_text" class="w-100 text-right"
+                              mask="separator.2" thousandSeparator="." [allowNegativeNumbers]="false">
+                        </div>
+                     </td>                     
+                     <td>                                                                        
+                        <div formGroupName="DiscountAmount">      
+                           <input placeholder="{{'DiscountAmount'| translate}}" formControlName ="_text" class="w-100 text-right"
+                              mask="separator.2" thousandSeparator="." [allowNegativeNumbers]="false" disabled>
+                        </div>
+                     </td>
+                     <td>
+                        <button type="button" class="btn btn-warning btn-sm" (click)="Nsfg.removeLineDiscount(l_case,d)">
+                           {{'Delete'| translate}}
+                           <i-bs name="file-minus" width="20" height="20"></i-bs>
+                        </button>
+                     </td>
+                     <td colspan="2" [hidden]="d != (NsGet.itemDiscountLength(l_case)-1)">                                                              
+                        <button type="button" class="btn btn-info btn-sm" (click)="Nsfg.addLineDiscount(l_case)">
+                           {{'Add'| translate}}
+                           <i-bs name="file-plus" width="20" height="20"></i-bs>
+                        </button>                                                    
+                     </td>
+                  </tr>
+               </ng-container>
+            </ng-container>
+         </tbody>
+         <tfoot>
+            <tr>               
+               <td colspan="2" [hidden]="NsGet.itemDiscountLength( l_case) > 0">
+                  <button type="button" class="btn btn-info btn-sm" (click)="Nsfg.addLineDiscount(l_case)">
+                     {{'AddDiscount'| translate}}
+                     <i-bs name="file-plus" width="20" height="20"></i-bs>
+                  </button>                                                   
+               </td>
+            </tr>                                                
+         </tfoot>
+      </table>      
+   </ng-container>
+</ng-container>

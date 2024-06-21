@@ -1,0 +1,171 @@
+<ng-container [formGroup]="invoiceTotalsFormGroup">
+   <div class="card">
+      <div class="card-header" id="headingInvoiceGeneral">
+         <h2 class="mb-0">
+            <button class="btn btn-link btn-block text-left collapsed" type="button" data-toggle="collapse" data-target="#collapseInvoiceGeneral"
+                  aria-expanded="false" aria-controls="collapseInvoiceGeneral">
+               {{'InvoiceGeneral'| translate}}
+            </button>
+         </h2>
+      </div>
+      <div id="collapseInvoiceGeneral" class="collapse" aria-labelledby="headingInvoiceGeneral" data-parent="#trikitittaInvoice">
+         <div class="card-body">                                                      
+            <ul class="list-group list-group-horizontal w-100">
+               <li class="list-group-item w-100">                                                            
+                  <h6>{{'GeneralDiscounts'| translate}}:</h6>
+                  <generalDiscounts formGroupName="GeneralDiscounts"></generalDiscounts>                                          
+               </li>
+            </ul>
+            <ul class="list-group list-group-horizontal w-100">
+               <li class="list-group-item w-100">                                                            
+                  <h6>{{'GeneralSurcharges'| translate}}:</h6>
+                  <generalSurcharges formGroupName="GeneralSurcharges"></generalSurcharges>                                          
+               </li>
+            </ul>
+            <ul class="list-group list-group-horizontal w-100">
+               <li class="list-group-item w-100">                                                            
+                  <h6>{{'ReimbursableExpenses'| translate}}:</h6>
+                  <reimbursableExpenses formGroupName="ReimbursableExpenses"></reimbursableExpenses>                                          
+               </li>
+            </ul>
+            <ul class="list-group list-group-horizontal w-100">
+               <li class="list-group-item w-100">                                                            
+                  <h6>{{'PaymentsOnAccount'| translate}}:</h6>
+                  <paymentsOnAccount formGroupName="PaymentsOnAccount"></paymentsOnAccount>                                          
+               </li>
+            </ul>            
+            <ul class="list-group list-group-horizontal w-100">
+               <li class="list-group-item w-100">  
+                  <div formGroupName="TotalFinancialExpenses">
+                     {{'TotalFinancialExpenses'| translate}}:
+                     <input placeholder="{{'TotalFinancialExpenses'| translate}}" formControlName ="_text" class="w-100 text-right"
+                        mask="separator.2" thousandSeparator="." [allowNegativeNumbers]="false">
+                  </div>
+               </li>
+               <li class="list-group-item w-100"></li>
+            </ul>                                                                                           
+         </div>
+      </div>
+   </div>
+   <div class="card">
+      <div class="card-header" id="headingInvoiceTotals">
+         <h2 class="mb-0">
+            <button class="btn btn-link btn-block text-left collapsed" type="button" data-toggle="collapse" data-target="#collapseInvoiceTotals"
+                  aria-expanded="false" aria-controls="collapseInvoiceTotals">
+               {{'InvoiceTotals'| translate}}
+            </button>
+         </h2>
+      </div>
+      <div id="collapseInvoiceTotals" class="collapse" aria-labelledby="headingInvoiceTotals" data-parent="#trikitittaInvoice">
+         <div class="card-body">                                                                                  
+            <ul class="list-group list-group-horizontal w-100">
+               <li class="list-group-item w-100">                  
+               </li>
+               <li class="list-group-item w-100">
+                  <div formGroupName="TotalGrossAmount" data-toggle="tooltip" data-placement="top" title="{{'TotalGrossAmountToolTip'| translate}}">
+                     {{'TotalGrossAmount'| translate}}:
+                     <input placeholder="{{'TotalGrossAmount'| translate}}" formControlName ="_text" class="w-100 text-right" disabled
+                        mask="separator.2" thousandSeparator="." [allowNegativeNumbers]="false">                     
+                  </div>
+               </li>
+            </ul>
+            <ul class="list-group list-group-horizontal w-100">
+               <li class="list-group-item w-100">
+                  <div formGroupName="TotalGeneralDiscounts" data-toggle="tooltip" data-placement="top" title="{{'TotalGeneralDiscountsToolTip'| translate}}">
+                     {{'TotalGeneralDiscounts'| translate}}:
+                     <input placeholder="{{'TotalGeneralDiscounts'| translate}}" formControlName ="_text" class="w-100 text-right" disabled
+                        mask="separator.2" thousandSeparator="." [allowNegativeNumbers]="false">
+                  </div>                         
+               </li>
+               <li class="list-group-item w-100">  
+                  <div formGroupName="TotalGeneralSurcharges" data-toggle="tooltip" data-placement="top" title="{{'TotalGeneralSurchargesToolTip'| translate}}">
+                     {{'TotalGeneralSurcharges'| translate}}:
+                     <input placeholder="{{'TotalGeneralSurcharges'| translate}}" formControlName ="_text" class="w-100 text-right" disabled
+                        mask="separator.2" thousandSeparator="." [allowNegativeNumbers]="false">
+                  </div>
+               </li>
+            </ul>
+            <ul class="list-group list-group-horizontal w-100">
+               <li class="list-group-item w-100">                  
+               </li>
+               <li class="list-group-item w-100">
+                  <div formGroupName="TotalGrossAmountBeforeTaxes" data-toggle="tooltip" data-placement="top" title="{{'TotalGrossAmountBeforeTaxesToolTip'| translate}}">
+                     {{'TotalGrossAmountBeforeTaxes'| translate}}:
+                     <input placeholder="{{'TotalGrossAmountBeforeTaxes'| translate}}" formControlName ="_text" class="w-100 text-right" disabled
+                        mask="separator.2" thousandSeparator="." [allowNegativeNumbers]="false">
+                  </div>
+               </li>
+            </ul>
+            <ul class="list-group list-group-horizontal w-100">
+               <li class="list-group-item w-100">  
+                  <div formGroupName="TotalTaxesWithheld" data-toggle="tooltip" data-placement="top" title="{{'TotalTaxesWithheldToolTip'| translate}}">
+                     {{'TotalTaxesWithheld'| translate}}:
+                     <input placeholder="{{'TotalTaxesWithheld'| translate}}" formControlName ="_text" class="w-100 text-right" disabled
+                        mask="separator.2" thousandSeparator="." [allowNegativeNumbers]="false">
+                  </div>
+               </li>
+               <li class="list-group-item w-100">
+                  <div formGroupName="TotalTaxOutputs" data-toggle="tooltip" data-placement="top" title="{{'TotalTaxOutputsToolTip'| translate}}">
+                     {{'TotalTaxOutputs'| translate}}:
+                     <input placeholder="{{'TotalTaxOutputs'| translate}}" formControlName ="_text" class="w-100 text-right" disabled
+                        mask="separator.2" thousandSeparator="." [allowNegativeNumbers]="false">
+                  </div>                         
+               </li>               
+            </ul>
+            <ul class="list-group list-group-horizontal w-100">
+               <li class="list-group-item w-100">
+                  <div></div>
+               </li>
+               <li class="list-group-item w-100">                     
+                  <div formGroupName="InvoiceTotal" data-toggle="tooltip" data-placement="top" title="{{'InvoiceTotalToolTip'| translate}}">
+                     {{'InvoiceTotal'| translate}}:
+                     <input placeholder="{{'InvoiceTotal'| translate}}" formControlName ="_text" class="w-100 text-right" disabled
+                        mask="separator.2" thousandSeparator="." [allowNegativeNumbers]="false">
+                  </div>
+               </li>
+            </ul>
+            
+            <ul class="list-group list-group-horizontal w-100">
+               <li class="list-group-item w-100">
+                  <div formGroupName="TotalPaymentsOnAccount" data-toggle="tooltip" data-placement="top" title="{{'TotalPaymentsOnAccountToolTip'| translate}}">
+                     {{'TotalPaymentsOnAccount'| translate}}:
+                     <input placeholder="{{'TotalPaymentsOnAccount'| translate}}" formControlName ="_text" class="w-100 text-right" disabled
+                        mask="separator.2" thousandSeparator="." [allowNegativeNumbers]="false">
+                  </div>                         
+               </li>
+               <li class="list-group-item w-100">                    
+               </li>               
+            </ul>            
+            <ul class="list-group list-group-horizontal w-100">               
+               <li class="list-group-item w-100">
+                  <div formGroupName="TotalOutstandingAmount" data-toggle="tooltip" data-placement="top" title="{{'TotalOutstandingAmountToolTip'| translate}}">
+                     {{'TotalOutstandingAmount'| translate}}:
+                     <input placeholder="{{'TotalOutstandingAmount'| translate}}" formControlName ="_text" class="w-100 text-right" disabled
+                        mask="separator.2" thousandSeparator="." [allowNegativeNumbers]="false">
+                  </div>                       
+               </li>
+            </ul>
+            <ul class="list-group list-group-horizontal w-100">
+               <li class="list-group-item w-100">                                          
+               </li>
+               <li class="list-group-item w-100">  
+                  <div formGroupName="TotalFinancialExpenses" data-toggle="tooltip" data-placement="top" title="{{'TotalFinancialExpensesToolTip'| translate}}">
+                     {{'TotalFinancialExpenses'| translate}}:
+                     <input placeholder="{{'TotalFinancialExpenses'| translate}}" formControlName ="_text" class="w-100 text-right" disabled
+                        mask="separator.2" thousandSeparator="." [allowNegativeNumbers]="false" [value]="NsGetVal.totalFinancialExpenses()">
+                  </div>
+               </li>               
+            </ul>  
+            <ul class="list-group list-group-horizontal w-100">               
+               <li class="list-group-item w-100">
+                  <div formGroupName="TotalExecutableAmount" data-toggle="tooltip" data-placement="top" title="{{'TotalExecutableAmountToolTip'| translate}}">
+                     {{'TotalExecutableAmount'| translate}}:
+                     <input placeholder="{{'TotalExecutableAmount'| translate}}" formControlName ="_text" class="w-100 text-right" disabled
+                        mask="separator.2" thousandSeparator="." [allowNegativeNumbers]="false">
+                  </div>                         
+               </li>
+            </ul>
+         </div>
+      </div>
+   </div>
+</ng-container>

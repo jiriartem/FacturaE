@@ -1,0 +1,28 @@
+<div [formGroup]="reasonCodeFormGroup">
+   {{'ReasonCode'| translate}}:
+   <select class="form-select" formControlName ="_text" class="w-100" (change)="copyDescription($event)">
+      <option selected>{{'Seleccione' | translate}}</option>
+      <option value="01">{{'InvoiceNumber' | translate}}</option>
+      <option value="02">{{'InvoiceSerialNumber' | translate}}</option>					
+      <option value="03">{{'IssueDate' | translate}}</option>			
+      <option value="04">{{'SenderNames' | translate}}</option>					
+      <option value="05">{{'ReceiverNames' | translate}}</option>					
+      <option value="06">{{'IssuersTaxId' | translate}}</option>			
+      <option value="07">{{'ReceiversTaxId' | translate}}</option>					
+      <option value="08">{{'IssuersAddress' | translate}}</option>
+      <option value="09">{{'ReceiversAddress' | translate}}</option>					
+      <option value="10">{{'ItemLine' | translate}}</option>
+      <option value="11">{{'ApplicableTaxRate' | translate}}</option>					
+      <option value="12">{{'ApplicableTaxAmount' | translate}}</option>					
+      <option value="13">{{'ApplicableDate' | translate}}</option>					
+      <option value="14">{{'InvoiceClass' | translate}}</option>					
+      <option value="15">{{'LegalLiterals' | translate}}</option>					
+      <option value="16">{{'TaxableBase' | translate}}</option>					
+      <option value="80">{{'CalculationOfTaxOutputs' | translate}}</option>					
+      <option value="81">{{'CalculationOfTaxInputs' | translate}}</option>					
+      <option value="82">{{'TaxableBaseModifiedMaterials' | translate}}</option>
+      <option value="83">{{'TaxableBaseModifiedDiscounts' | translate}}</option>
+      <option value="84">{{'TaxableBaseModifiedCourt' | translate}}</option>
+      <option value="85">{{'TaxableBaseModifiedInsolvency' | translate}}</option>
+   </select>
+</div>

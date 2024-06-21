@@ -1,0 +1,164 @@
+<div class="accordion" id="trikitittaInvoice"> 
+   <div class="card">
+      <div class="card-header" id="headingItems">
+         <h5 class="mb-0">
+            <button class="btn btn-link btn-block text-left collapsed" type="button" data-toggle="collapse" data-target="#collapseItems"
+               aria-expanded="false" aria-controls="collapseItems">
+               {{'Items'| translate}}
+            </button>
+         </h5>
+      </div>
+      <div id="collapseItems" class="collapse" aria-labelledby="headingItems" data-parent="#trikitittaInvoice">
+         <div class="card-body">                             
+            <div [formGroup]="itemsFormGroup">
+               <div formGroupName="InvoiceLine" class="table-responsive">
+                  <table class="table table-sm table-bordered">
+                     <thead>
+                       <tr>
+                         <th scope="col">#</th>
+                         <th scope="col">{{'ItemDescription'| translate}}</th>
+                         <th scope="col">{{'ReceiverContractReference'| translate}}</th>
+                         <th scope="col">{{'Quantity'| translate}}</th>
+                         <th scope="col">{{'UnitOfMeasure'| translate}}</th>                         
+                         <th scope="col">{{'UnitPriceWithoutTax'| translate}}</th>
+                         <th scope="col">{{'TotalCost'| translate}}</th>
+                         <th scope="col">{{'DeleteLine'| translate}}</th>
+                       </tr>
+                     </thead>
+                     <tbody>
+                        <ng-container *ngFor="let invoiceLine of NsGet.invoiceLines.controls; let l=index" name="NsGet.invoiceLines">
+                           <ng-container [formGroupName]="l">
+                              <tr id="lineRow{{l}}" (show)="nsFG.addInvoiceLineScroll()">
+                                 <th scope="row">                                                                
+                                    <a class="btn btn-primary btn-sm" data-toggle="collapse" href="#multiCollapseTrItemsExtra{{l}}" role="button" aria-expanded="false" aria-controls="multiCollapseTrItemsExtra{{l}}">
+                                       <i-bs name="chevron-expand" width="20" height="20"></i-bs>
+                                       {{l+1}}
+                                    </a>
+                                 </th>
+                                 <td>
+                                    <div formGroupName="ItemDescription">                              
+                                       <textarea placeholder="{{'ItemDescription'| translate}}" formControlName ="_text" class="w-40"></textarea>
+                                    </div>
+                                 </td>
+                                 <td>
+                                    <div formGroupName="ReceiverContractReference">                              
+                                       <input placeholder="{{'ReceiverContractReference'| translate}}" formControlName ="_text" class="w-100 text-right">
+                                    </div>
+                                 </td>
+                                 <td>
+                                    <div formGroupName="Quantity">                                    
+                                       <input placeholder="{{'Quantity'| translate}}" formControlName ="_text" class="w-100 text-right"
+                                          mask="separator.2" thousandSeparator="." [allowNegativeNumbers]="false">
+                                    </div>
+                                 </td>                         
+                                 <td>
+                                    <div formGroupName="UnitOfMeasure">                                       
+                                       <select formControlName ="_text" class="form-select">
+                                          <option value="01" selected>Unidades</option>
+                                          <option value="02">Horas</option>
+                                          <option value="03" selected="">Kilogramos</option>
+                                          <option value="04">Litros</option>
+                                          <option value="05">Otros</option>
+                                          <option value="06">Cajas</option>
+                                          <option value="07">Bandejas</option>
+                                          <option value="08">Barriles</option>
+                                          <option value="09">Bidones</option>
+                                          <option value="10">Bolsas</option>
+                                          <option value="11">Bombonas</option>
+                                          <option value="12">Botellas</option>
+                                          <option value="13">Botes</option>
+                                          <option value="14">Tetra Bricks</option>
+                                          <option value="15">Centilitros</option>
+                                          <option value="16">Centímetros</option>
+                                          <option value="17">Cubos</option>
+                                          <option value="18">Docenas</option>
+                                          <option value="19">Estuches</option>
+                                          <option value="20">Garrafas</option>
+                                          <option value="21">Gramos</option>
+                                          <option value="22">Kilómetros</option>
+                                          <option value="23">Latas</option>
+                                          <option value="24">Manojos</option>
+                                          <option value="25">Metros</option>
+                                          <option value="26">Milímetros</option>
+                                          <option value="27">6 Packs</option>
+                                          <option value="28">Paquetes</option>
+                                          <option value="29">Raciones</option>
+                                          <option value="30">Rollos</option>
+                                          <option value="31">Sobres</option>
+                                          <option value="32">Tarrinas</option>
+                                      </select>
+                                    </div>
+                                 </td>
+                                 <td>
+                                    <div formGroupName="UnitPriceWithoutTax">                              
+                                       <input placeholder="{{'UnitPriceWithoutTax'| translate}}" formControlName ="_text" class="w-100 text-right" 
+                                       mask="separator.2" thousandSeparator="." [allowNegativeNumbers]="false">
+                                    </div>
+                                 </td>
+                                 <td>
+                                    <div formGroupName="TotalCost">                                       
+                                       <input placeholder="{{'TotalCost'| translate}}" formControlName ="_text" class="w-100 text-right" disabled
+                                       mask="separator.2" thousandSeparator="." [allowNegativeNumbers]="false">
+                                    </div>
+                                 </td>
+                                 <td>
+                                    <button type="button" class="btn btn-warning btn-sm" (click)="Nsfg.removeInvoiceLine(l)">                                       
+                                       <i-bs name="dash-circle" width="20" height="20"></i-bs>
+                                       {{'DeleteLine'| translate}}
+                                    </button>    
+                                 </td>
+                              </tr>                             
+                              
+                              <tr class="collapse multi-collapse show" id="multiCollapseTrItemsExtra{{l}}">
+                                 <th></th>
+                                 <td colspan="100%">
+                                    <itemTaxes formGroupName="TaxesOutputs" l_case="{{l}}"></itemTaxes>
+                                 </td>
+                              </tr>
+                              <tr class="collapse multi-collapse show" id="multiCollapseTrItemsExtra{{l}}">
+                                 <th></th>
+                                 <td colspan="100%">
+                                    <itemTaxes formGroupName="TaxesWithheld" l_case="{{l}}"></itemTaxes>
+                                 </td>
+                              </tr>
+                              <tr class="collapse multi-collapse show" id="multiCollapseTrItemsExtra{{l}}">
+                                 <th></th>
+                                 <td colspan="100%">                                    
+                                    <discounts formGroupName="DiscountsAndRebates" l_case="{{l}}"></discounts>
+                                 </td>
+                              </tr>
+                              <tr class="collapse multi-collapse show" id="multiCollapseTrItemsExtra{{l}}">
+                                 <th></th>
+                                 <td colspan="100%">                                    
+                                    <charges formGroupName="Charges" l_case="{{l}}"></charges>
+                                 </td>
+                              </tr>
+
+                              <tr class="collapse multi-collapse show" id="multiCollapseTrItemsExtra{{l}}">
+                                 <th></th>
+                                 <td colspan="100%">
+                                    <itemsOptional formGroupName="{{l}}" l_case="{{l}}"></itemsOptional>                                    
+                                 </td>
+                              </tr>                              
+                           </ng-container>                                                                                         
+                       </ng-container>
+                     </tbody>
+                     <tfoot>                        
+                        <td colspan="2">                           
+                           <button type="button" class="btn btn-success btn-sm" (click)="Nsfg.addInvoiceLine()">
+                              <i-bs name="plus-circle" width="20" height="20" ></i-bs>
+                              {{'AddLine'| translate}}
+                           </button>
+                        </td>
+                     </tfoot>
+                  </table>
+                  <button type="button" class="btn btn-danger btn-sm" (click)="Nsfg.removeAllInvoiceLines()" [hidden]="true" >                     
+                     <i-bs name="eraser" width="20" height="20"></i-bs>
+                     {{'DeleteAllLines'| translate}}
+                  </button>
+               </div>
+            </div>
+         </div>
+      </div>
+   </div>
+</div>

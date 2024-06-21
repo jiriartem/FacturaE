@@ -1,0 +1,70 @@
+<ng-container [formGroup]="taxesFormGroup">
+   <ng-container formGroupName="Tax">
+      <table class="table table-sm table-bordered">
+         <thead [hidden]="(NsGet.itemTaxLength(formGroupName, l_case) == 0)">
+            <tr>
+               <th scope="col" [hidden]="true">{{'TaxableBaseTotalAmount'| translate}}</th>
+               <th scope="col" *ngIf="formGroupName == 'TaxesOutputs'">{{'TaxTypeCode' | translate}}</th>
+               <th scope="col" *ngIf="formGroupName == 'TaxesWithheld'">{{'TaxTypeCodeWithheld' | translate}}</th>     
+               <th scope="col">{{'TaxRate'| translate}}</th>                                     
+               <th scope="col" [hidden]="false">{{'TaxAmountTotalAmount'| translate}}</th>                         
+               <th scope="col">{{'Delete'| translate}}</th>
+               <th scope="col">{{'Add'| translate}}</th>
+            </tr>
+         </thead>
+         <tbody>
+            <ng-container *ngFor="let tax of NsGet.itemTaxControls(formGroupName, l_case); let t=index" name="{{formGroupName}}">                                              
+               <ng-container [formGroupName]="t">
+                  <tr>
+                     <td [hidden]="true">
+                        <taxableBase isDisabled="true" formGroupName="TaxableBase" parentFormGroupName="{{formGroupName}}" taxByParent="Invoice_InvoiceLine" l_case="{{l_case}}" t_case="{{t}}"></taxableBase>                                                                           
+                     </td>
+                     <th>
+                        <taxTypeCode formGroupName="TaxTypeCode" parentFormGroupName="{{formGroupName}}" taxByParent="Invoice_InvoiceLine" l_case="{{l_case}}" t_case="{{t}}"></taxTypeCode>                                                                                                                                                                                 
+                     </th>
+                     <td>
+                        <taxRate formGroupName="TaxRate" parentFormGroupName="{{formGroupName}}" taxByParent="Invoice_InvoiceLine" l_case="{{l_case}}" t_case="{{t}}"></taxRate>                                                                                                                                                                                                                                                            
+                     </td>                     
+                     <td [hidden]="false">
+                        <taxAmount isDisabled="true" formGroupName="TaxAmount" parentFormGroupName="{{formGroupName}}" taxByParent="Invoice_InvoiceLine" l_case="{{l_case}}" t_case="{{t}}"></taxAmount>                                                                                         
+                     </td>
+                     <td [hidden]="(NsGet.itemTaxLength(formGroupName, l_case) == 0)">
+                        <button type="button" class="btn btn-warning btn-sm" (click)="Nsfg.removeLineTax(formGroupName,l_case,t)">
+                           {{'Delete'| translate}}
+                           <i-bs name="file-minus" width="20" height="20"></i-bs>
+                        </button>
+                     </td>
+                     <td colspan="2" [hidden]="t != (NsGet.itemTaxLength(formGroupName, l_case)-1)">                                                              
+                        <button type="button" class="btn btn-info btn-sm" (click)="Nsfg.addLineTax(formGroupName,l_case)">                           
+                              {{'Add'| translate}}
+                           <i-bs name="file-plus" width="20" height="20"></i-bs>
+                        </button>                                                    
+                     </td>
+                  </tr>
+               </ng-container>
+            </ng-container>
+         </tbody>
+         <tfoot>
+            <tr>               
+               <td colspan="2" [hidden]="NsGet.itemTaxLength(formGroupName, l_case) > 0">
+                  <button type="button" class="btn btn-info btn-sm" (click)="Nsfg.addLineTax(formGroupName,l_case)">
+                        <ng-container *ngIf="formGroupName != 'TaxesWithheld'">
+                           {{'AddTax'| translate}}
+                        </ng-container>
+                        <ng-container *ngIf="formGroupName == 'TaxesWithheld'">
+                           {{'AddTaxWithheld'| translate}}
+                        </ng-container>                     
+                     <i-bs name="file-plus" width="20" height="20"></i-bs>
+                  </button>                                                   
+               </td>
+            </tr>                                                
+         </tfoot>
+      </table>
+      <!--
+      <button type="button" class="btn btn-danger btn-sm" (click)="Nsfg.removeAllLineTaxes(formGroupName,l_case)" [hidden]="true">
+         {{'DeleteAllTaxes'| translate}}
+         <i-bs name="eraser" width="20" height="20"></i-bs>
+      </button>
+      -->
+   </ng-container>
+</ng-container>

@@ -1,0 +1,190 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\TypeScript\Microsoft.TypeScript.Default.props" Condition="Exists('$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\TypeScript\Microsoft.TypeScript.Default.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{CC7250C0-5490-47F2-A22D-2E06D582EF2B}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>FacturaE</RootNamespace>
+    <AssemblyName>FacturaE</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <MvcBuildViews>false</MvcBuildViews>
+    <UseIISExpress>true</UseIISExpress>
+    <Use64BitIISExpress />
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+    <TypeScriptToolsVersion>4.2</TypeScriptToolsVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="ClientApp\src\app\AddressInSpain\addressInSpain.component.html" />
+    <Content Include="ClientApp\src\app\EndExport\endExport.component.html" />
+    <Content Include="ClientApp\src\app\FileHeader\Batch\batch.component.html" />
+    <Content Include="ClientApp\src\app\FileHeader\fileHeader.component.html" />
+    <Content Include="ClientApp\src\app\Home\home.component.html" />
+    <Content Include="ClientApp\src\app\Invoices\invoices.component.html" />
+    <Content Include="ClientApp\src\app\Invoices\Invoice\InvoiceHeader\invoiceHeader.component.html" />
+    <Content Include="ClientApp\src\app\Invoices\Invoice\InvoiceIssueData\invoiceIssueData.component.html" />
+    <Content Include="ClientApp\src\app\Invoices\Invoice\InvoiceTotals\invoiceTotals.component.html" />
+    <Content Include="ClientApp\src\app\Invoices\Invoice\Items\items.component.html" />
+    <Content Include="ClientApp\src\app\Invoices\Invoice\TaxesOutputs\taxesOutputs.component.html" />
+    <Content Include="ClientApp\src\app\Nav-menu\nav-menu.component.css" />
+    <Content Include="ClientApp\src\app\Nav-menu\nav-menu.component.html" />
+    <Content Include="ClientApp\src\app\NewFacturaE\new-facturae.component.html" />
+    <Content Include="ClientApp\src\app\Parties\BuyerParty\buyerParty.component.html" />
+    <Content Include="ClientApp\src\app\Parties\parties.component.html" />
+    <Content Include="ClientApp\src\app\Parties\SellerParty\sellerParty.component.html" />
+    <Content Include="ClientApp\src\app\Parties\Shared\AdministrativeCentres\administrativeCentres.component.html" />
+    <Content Include="ClientApp\src\app\Parties\Shared\Individual\individual.component.html" />
+    <Content Include="ClientApp\src\app\Parties\Shared\LegalEntity\legalEntity.component.html" />
+    <Content Include="ClientApp\src\app\Parties\Shared\TaxIdentification\taxIdentification.component.html" />
+    <Content Include="ClientApp\src\app\PrintToPDF\printToPDF.component.html" />
+    <Content Include="ClientApp\src\app\Tax\TaxableBase\taxableBase.component.html" />
+    <Content Include="ClientApp\src\app\Tax\TaxAmount\taxAmount.component.html" />
+    <Content Include="ClientApp\src\app\Tax\TaxRate\taxRate.component.html" />
+    <Content Include="ClientApp\src\app\Tax\TaxTypeCode\taxTypeCode.component.html" />
+    <Content Include="ClientApp\src\karma.conf.js" />
+    <Content Include="ClientApp\src\app\app.component.html" />
+    <Content Include="ClientApp\src\favicon.ico" />
+    <Content Include="ClientApp\src\index.html" />
+    <Content Include="index.html" />
+    <Content Include="Web.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="ClientApp\src\assets\.gitkeep" />
+    <Content Include="ClientApp\src\styles.scss" />
+    <Content Include="ClientApp\.editorconfig" />
+    <Content Include="ClientApp\.gitignore" />
+    <Content Include="ClientApp\angular.json" />
+    <Content Include="ClientApp\package-lock.json" />
+    <Content Include="ClientApp\package.json" />
+    <Content Include="ClientApp\README.md" />
+    <Content Include="ClientApp\tsconfig.json" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{4A0DDDB5-7A95-4FBF-97CC-616D07737A77}" />
+  </ItemGroup>
+  <ItemGroup>
+    <TypeScriptCompile Include="ClientApp\src\app\AddressInSpain\addressInSpain.component.ts" />
+    <TypeScriptCompile Include="ClientApp\src\app\app.component.ts" />
+    <TypeScriptCompile Include="ClientApp\src\app\app.module.ts" />
+    <TypeScriptCompile Include="ClientApp\src\app\EndExport\endExport.component.ts" />
+    <TypeScriptCompile Include="ClientApp\src\app\FileHeader\Batch\batch.component.ts" />
+    <TypeScriptCompile Include="ClientApp\src\app\FileHeader\fileHeader.component.ts" />
+    <TypeScriptCompile Include="ClientApp\src\app\Home\home.component.ts" />
+    <TypeScriptCompile Include="ClientApp\src\app\Invoices\invoices.component.ts" />
+    <TypeScriptCompile Include="ClientApp\src\app\Invoices\Invoice\InvoiceHeader\invoiceHeader.component.ts" />
+    <TypeScriptCompile Include="ClientApp\src\app\Invoices\Invoice\InvoiceIssueData\invoiceIssueData.component.ts" />
+    <TypeScriptCompile Include="ClientApp\src\app\Invoices\Invoice\InvoiceTotals\invoiceTotals.component.ts" />
+    <TypeScriptCompile Include="ClientApp\src\app\Invoices\Invoice\Items\items.component.ts" />
+    <TypeScriptCompile Include="ClientApp\src\app\Invoices\Invoice\TaxesOutputs\taxesOutputs.component.ts" />
+    <TypeScriptCompile Include="ClientApp\src\app\Namespace\namespaceFormGroup.ts" />
+    <TypeScriptCompile Include="ClientApp\src\app\Namespace\namespaceGet.ts" />
+    <TypeScriptCompile Include="ClientApp\src\app\Nav-menu\nav-menu.component.ts" />
+    <TypeScriptCompile Include="ClientApp\src\app\NewFacturaE\new-facturae.component.ts" />
+    <TypeScriptCompile Include="ClientApp\src\app\Parties\BuyerParty\buyerParty.component.ts" />
+    <TypeScriptCompile Include="ClientApp\src\app\Parties\parties.component.ts" />
+    <TypeScriptCompile Include="ClientApp\src\app\Parties\SellerParty\sellerParty.component.ts" />
+    <TypeScriptCompile Include="ClientApp\src\app\Parties\Shared\AdministrativeCentres\administrativeCentres.ts" />
+    <TypeScriptCompile Include="ClientApp\src\app\Parties\Shared\Individual\individual.component.ts" />
+    <TypeScriptCompile Include="ClientApp\src\app\Parties\Shared\LegalEntity\legalEntity.component.ts" />
+    <TypeScriptCompile Include="ClientApp\src\app\Parties\Shared\TaxIdentification\taxIdentification.component.ts" />
+    <TypeScriptCompile Include="ClientApp\src\app\PDFTable\PDFTable.component.ts" />
+    <TypeScriptCompile Include="ClientApp\src\app\PrintToPDF\printToPDF.component.ts" />
+    <TypeScriptCompile Include="ClientApp\src\app\Tax\TaxableBase\taxableBase.component.ts" />
+    <TypeScriptCompile Include="ClientApp\src\app\Tax\TaxAmount\taxAmount.component.ts" />
+    <TypeScriptCompile Include="ClientApp\src\app\Tax\TaxRate\taxRate.component.ts" />
+    <TypeScriptCompile Include="ClientApp\src\app\Tax\TaxTypeCode\taxTypeCode.component.ts" />
+    <TypeScriptCompile Include="ClientApp\src\app\Validators\myValidators.ts" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="ClientApp\tsconfig.app.json" />
+    <Content Include="ClientApp\tsconfig.spec.json" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\TypeScript\Microsoft.TypeScript.targets" Condition="Exists('$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\TypeScript\Microsoft.TypeScript.targets')" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <Target Name="MvcBuildViews" AfterTargets="AfterBuild" Condition="'$(MvcBuildViews)'=='true'">
+    <AspNetCompiler VirtualPath="temp" PhysicalPath="$(WebProjectOutputDir)" />
+  </Target>
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>51824</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost:52168/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target> -->
+</Project>

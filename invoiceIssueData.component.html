@@ -1,0 +1,89 @@
+<div class="card">
+   <div class="card-header" id="headingInvoiceIssueData">
+      <h2 class="mb-0">
+         <button class="btn btn-link btn-block text-left collapsed" type="button" data-toggle="collapse" 
+         data-target="#collapseInvoiceIssueData" aria-expanded="false" aria-controls="collapseInvoiceIssueData">
+            {{'InvoiceIssueData'| translate}}
+         </button>
+      </h2>
+   </div>
+   <div id="collapseInvoiceIssueData" class="collapse" aria-labelledby="headingInvoiceIssueData" data-parent="#trikitittaInvoice">
+      <div class="card-body">                                             
+         <div [formGroup]="invoiceIssueDataFormGroup">
+            <ul class="list-group list-group-horizontal w-100">
+               <li class="list-group-item w-100">
+                  <ul class="list-group list-group-horizontal w-100">
+                     <li class="list-group-item w-100">
+                        <div formGroupName="IssueDate">
+                           {{'IssueDate'| translate}}:
+                           <input type="date" placeholder="{{'SeleccioneFecha' | translate}} " 
+                              [ngModel]="issueDate  | date:'dd-mm-yyyy'" formControlName ="_text"/>
+                        </div>
+                     </li>
+                     <li class="list-group-item w-100" *ngIf="false">
+                        <div formGroupName="OperationDate">
+                           {{'OperationDate'| translate}}:
+                           <input type="date" placeholder="{{'SeleccioneFecha' | translate}} " 
+                              [ngModel]="OperationDate  | date:'dd-mm-yyyy'" formControlName ="_text"/>
+                        </div>
+                     </li>                     
+                  </ul>
+               </li>                                   
+            </ul>            
+            <ul class="list-group list-group-horizontal w-100">                     
+               <li class="list-group-item w-100">
+                  <h6>{{'InvoicingPeriod'| translate}}</h6>
+                  <div formGroupName="InvoicingPeriod">
+                     <ul class="list-group list-group-horizontal w-100">
+                        <li class="list-group-item w-100">
+                           <div formGroupName="StartDate">
+                              {{'StartDate'| translate}}:
+                              <input type="date" placeholder="{{'SeleccioneFecha' | translate}} " 
+                                 [ngModel]="invoicingPeriodStartDate  | date:'dd-mm-yyyy'" formControlName ="_text"/>
+                           </div>
+                        </li>
+                        <li class="list-group-item w-100">
+                           <div formGroupName="EndDate">
+                              {{'EndDate'| translate}}:
+                              <input type="date" placeholder="{{'SeleccioneFecha' | translate}} "
+                                 [ngModel]="invoicingPeriodEndDate  | date:'dd-mm-yyyy'" formControlName ="_text"/>
+                           </div>
+                        </li>
+                     </ul>
+                  </div>
+               </li> 
+            </ul>            
+            <ul class="list-group list-group-horizontal w-100" *ngIf="false">
+               <li class="list-group-item w-100">                          
+                  <div formGroupName="InvoiceCurrencyCode">
+                     {{'InvoiceCurrencyCode'| translate}}:
+                     <input placeholder="{{'InvoiceCurrencyCode'| translate}}" formControlName ="_text" disabled>
+                  </div>
+               </li>
+               <li class="list-group-item w-100">                          
+                  <div formGroupName="TaxCurrencyCode">
+                     {{'TaxCurrencyCode'| translate}}:
+                     <input placeholder="{{'TaxCurrencyCode'| translate}}" formControlName ="_text" disabled>
+                  </div>
+               </li>
+               <li class="list-group-item w-100">                           
+                  <div formGroupName="LanguageName">
+                     {{'LanguageName'| translate}}:
+                     <input placeholder="{{'LanguageName'| translate}}" formControlName ="_text" disabled>
+                  </div>
+               </li>
+            </ul>
+            <ul class="list-group list-group-horizontal w-100">
+               <li class="list-group-item w-100">                  
+                  <div formGroupName="InvoiceDescription" class="input-group">
+                     <div  class="input-group-prepend">
+                       <span class="input-group-text"> {{'InvoiceDescription'| translate}}:</span>
+                     </div>
+                     <textarea formControlName ="_text" class="form-control"></textarea>
+                   </div>
+               </li>
+            </ul>
+         </div>
+      </div>
+   </div>
+</div>

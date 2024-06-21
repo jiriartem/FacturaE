@@ -1,0 +1,10 @@
+<div [formGroup]="correctionMethodFormGroup">
+   {{'CorrectionMethod'| translate}}:
+   <select class="form-select" formControlName ="_text" class="w-100" (change)="copyDescription($event)">
+      <option selected>{{'Seleccione' | translate}}</option>               
+      <option value="01">{{'FullItems' | translate}}</option>									
+      <option value="02">{{'CorrectedItemsOnly' | translate}}</option>					
+      <option value="03">{{'BulkDealPeriod' | translate}}</option>			
+      <option value="04" disabled [hidden]="true">{{'AuthorizedByTaxAgency' | translate}}</option>					      					
+   </select>
+</div>

@@ -1,0 +1,22 @@
+<div [formGroup]="correctiveFormGroup">
+   <ul class="list-group list-group-horizontal w-100">
+      <li class="list-group-item w-100">
+         <div formGroupName="InvoiceNumber">
+            {{'InvoiceNumber'| translate}}:
+            <input placeholder="{{'InvoiceNumber'| translate}}" formControlName ="_text" class="w-100 text-right">
+         </div>
+      </li>
+      <li class="list-group-item w-100">
+         <div formGroupName="InvoiceSeriesCode">
+            {{'InvoiceSeriesCode'| translate}}:
+            <input placeholder="{{'InvoiceSeriesCode'| translate}}" formControlName ="_text" class="w-100 text-right">
+         </div>
+      </li>
+      <li class="list-group-item w-100">
+         <reasonCode formGroupName="ReasonCode"></reasonCode>
+      </li>
+      <li class="list-group-item w-100">
+         <correctionMethod formGroupName="CorrectionMethod"></correctionMethod>
+      </li>
+   </ul>
+</div>
