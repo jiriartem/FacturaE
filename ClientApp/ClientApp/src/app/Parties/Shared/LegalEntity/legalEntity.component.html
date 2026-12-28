@@ -1,0 +1,20 @@
+<h5>{{'LegalEntity'| translate}}</h5>
+<div [formGroup]="legalEntityFormGroup" >
+   <div class="form-inline">
+      <ul class="list-group list-group-horizontal w-100">
+         <li class="list-group-item w-100">
+            <div formGroupName="CorporateName">
+               {{'CorporateName'| translate}}:
+               <input placeholder="{{'CorporateName'| translate}}" formControlName ="_text" class="w-100">
+            </div>
+         </li>
+         <li class="list-group-item w-100">
+            <div formGroupName="TradeName">
+               {{'TradeName'| translate}}:
+               <input placeholder="{{'TradeName'| translate}}" formControlName ="_text" class="w-100">
+            </div>
+         </li>
+      </ul>
+   </div>
+   <addressInSpain formGroupName="AddressInSpain" addressInSpainByParent="{{parentParty_LegalEntity}}"></addressInSpain>                                  
+</div>

@@ -1,0 +1,40 @@
+<ul class="navbar-nav" *ngIf="!confirmNew">  
+
+   <li class="nav-item">
+      <div class="m-2">                  
+         <button class="btn btn-outline-success my-2 my-sm-0" type="submit" (click)="newNoConfirmed()">
+            <i-bs name="file-earmark-plus" width="25" height="25"></i-bs>
+            {{'NuevaFactura' | translate}}</button>
+      </div>      
+   </li>   
+      
+   <li  [ngClass]="NFEc.invoiceName === 'FacturaE Nueva.xml' || NFEc.invoiceName === ''
+               ? 'nav-item' : 'nav-item active'">
+      <div class="m-2" data-placement="bottom" title="{{'ImportarFacturaE' | translate}} (*.xml, *.xsig)">
+         <input  type="file" (change)="selectFile($event)" id="importFile" class="btn btn-secondary btn-sm btn-block" #inputFile data-toggle="tooltip" />
+      </div>          
+   </li>
+
+   <li class="nav-item" [routerLinkActive]="['link-active']">
+      <div class="m-2">
+         <a class="nav-link text-dark" [routerLink]="['/']">{{'Ayuda' | translate }}</a>
+      </div>
+   </li>
+   
+ </ul>
+
+ <ul class="navbar-nav" *ngIf="confirmNew">
+   <li Class="nav-item">
+      <div class="m-2">
+         <button class="btn btn-outline-warning my-2 my-sm-0" type="submit" (click)="newInvoice()">{{'ConfirmarAvisoNuevaFactura' | translate}}</button>
+      </div>    
+   </li>   
+
+   <li class="nav-item">      
+      <div class="m-2">
+         <button class="btn btn-outline-success my-2 my-sm-0" type="submit" (click)="cancelNewInvoice()">{{'Cancelar' | translate}}</button>
+      </div>    
+   </li>
+ </ul>
+
+ <progress class="w-100" id="file" value="{{uploading}}" max="100" [hidden]="uploading==''">{{uploading}}%</progress>

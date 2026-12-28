@@ -1,0 +1,82 @@
+<div class="card">
+   <div class="card-header" id="headingTaxesOutputs">
+      <h2 class="mb-0">
+         <button class="btn btn-link btn-block text-left collapsed" type="button" data-toggle="collapse" data-target="#collapseTaxesOutputs"
+               aria-expanded="false" aria-controls="collapseTaxesOutputs">
+            {{'TaxesOutputs'| translate}}
+         </button>
+      </h2>
+   </div>
+   <div id="collapseTaxesOutputs" class="collapse" aria-labelledby="headingTaxesOutputs" data-parent="#trikitittaInvoice">
+      <div class="card-body">
+         <ng-container [formGroup]="taxesOutputsFormGroup">                                                               
+            <ng-container formGroupName="Tax">        
+               <table class="table table-sm" style='table-layout:fixed;'>
+                  <thead>
+                  <tr>                                                
+                     <th scope="col">{{'TaxTypeCode'| translate}}</th>
+                     <th scope="col">{{'TaxRate'| translate}}</th>
+                     <th scope="col">{{'TaxableBaseTotalAmount'| translate}}</th>
+                     <th scope="col">{{'TaxAmountTotalAmount'| translate}}</th>                                                                
+                  </tr>
+                  </thead>
+                  <tbody>
+                     <ng-container *ngFor="let taxesOutput of NsGet.Invoices_InvoiceTaxesOutputs.controls; let t=index" name="lineTaxesOutput">                                              
+                        <ng-container [formGroupName]="t">                           
+                           <tr>                              
+                              <th>
+                                 <taxTypeCode isDisabled="true" formGroupName="TaxTypeCode" parentFormGroupName="{{formGroupNameTaxesOutputs}}" taxByParent="Invoices_Invoice" l_case="null" t_case="{{t}}"></taxTypeCode>                                                                                                                                                                                 
+                              </th>
+                              <td>
+                                 <taxRate isDisabled="true" formGroupName="TaxRate" parentFormGroupName="{{formGroupNameTaxesOutputs}}" taxByParent="Invoices_Invoice" l_case="null" t_case="{{t}}"></taxRate>                                                                                                                                                                                                                                                            
+                              </td>
+                              <td>
+                                 <taxableBase isDisabled="true" formGroupName="TaxableBase" parentFormGroupName="{{formGroupNameTaxesOutputs}}" taxByParent="Invoices_Invoice" l_case="null" t_case="{{t}}"></taxableBase>                                                                           
+                              </td>
+                              <td>
+                                 <taxAmount isDisabled="true" formGroupName="TaxAmount" parentFormGroupName="{{formGroupNameTaxesOutputs}}" taxByParent="Invoices_Invoice" l_case="null" t_case="{{t}}"></taxAmount>                                                                                         
+                              </td>
+                           </tr>                           
+                        </ng-container>
+                     </ng-container>
+                  </tbody>
+               </table>
+            </ng-container>
+         </ng-container>
+         <ng-container [formGroup]="taxesWithheldFormGroup">                                                               
+            <ng-container formGroupName="Tax">        
+               <table class="table table-sm" style='table-layout:fixed;'>
+                  <thead>
+                  <tr>
+                     <th scope="col">{{'TaxTypeCodeWithheld' | translate}}</th>
+                     <th scope="col">{{'TaxRate'| translate}}</th>
+                     <th scope="col">{{'TaxableBaseTotalAmount'| translate}}</th>
+                     <th scope="col">{{'TaxAmountTotalAmount'| translate}}</th>                                                                
+                  </tr>
+                  </thead>
+                  <tbody>
+                     <ng-container *ngFor="let taxesWithheld of NsGet.Invoices_InvoiceTaxesWithheld.controls; let t=index" name="lineTaxesWithheld">                             
+                        <ng-container [formGroupName]="t">
+                           <tr>                              
+                              <th>
+                                 <taxTypeCode isDisabled="true" formGroupName="TaxTypeCode" parentFormGroupName="{{formGroupNameTaxesWithheld}}" taxByParent="Invoices_Invoice" l_case="null" t_case="{{t}}"></taxTypeCode>                                                                                                                                                                                 
+                              </th>
+                              <td>
+                                 <taxRate isDisabled="true" formGroupName="TaxRate" parentFormGroupName="{{formGroupNameTaxesWithheld}}" taxByParent="Invoices_Invoice" l_case="null" t_case="{{t}}"></taxRate>                                                                                                                                                                                                                                                            
+                              </td>
+                              <td>
+                                 <taxableBase isDisabled="true" formGroupName="TaxableBase" parentFormGroupName="{{formGroupNameTaxesWithheld}}" taxByParent="Invoices_Invoice" l_case="null" t_case="{{t}}"></taxableBase>                                                                           
+                              </td>
+                              <td>
+                                 <taxAmount isDisabled="true" formGroupName="TaxAmount" parentFormGroupName="{{formGroupNameTaxesWithheld}}" taxByParent="Invoices_Invoice" l_case="null" t_case="{{t}}"></taxAmount>                                                                                         
+                              </td>
+                           </tr>
+                        </ng-container>                                       
+                     </ng-container>
+                  </tbody>
+               </table>
+            </ng-container>
+         </ng-container>          
+      </div>
+   </div>
+</div>

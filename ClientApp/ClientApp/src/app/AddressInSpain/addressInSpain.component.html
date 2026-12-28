@@ -1,0 +1,50 @@
+<div [formGroup]="addressInSpainFormGroup">
+   <div class="form-inline">
+      <ul class="list-group list-group-vertical w-100">
+         <li class="list-group-item">
+            <ul class="list-group list-group-horizontal w-100">
+               <li class="list-group-item w-100">
+                  <div formGroupName="Address">
+                     {{'Address'| translate}}:
+                     <input placeholder="{{'Address'| translate}}" formControlName ="_text" class="w-100">
+                  </div>
+               </li>
+               <li class="list-group-item">
+                  <div formGroupName="PostCode">
+                     {{'PostCode' | translate}}:
+                     <input type="number" placeholder="{{'PostCode'| translate}}" formControlName ="_text" class="w-100 text-right">
+                  </div>
+                  <div *ngIf="NsGet.sellerLegalEntityPostalCode_text.invalid" class="text-danger">
+                     <div *ngIf="NsGet.sellerLegalEntityPostalCode_text.errors?.['validatePostalCode'] == false">
+                        {{'NotValidated'| translate}}
+                     </div>
+                  </div>
+               </li>
+            </ul>
+         </li>
+         <li class="list-group-item">
+            <ul class="list-group list-group-horizontal w-100">
+               <li class="list-group-item w-100">
+                  <div formGroupName="Town">
+                     {{'Town'| translate}}:
+                     <input placeholder="{{'Town'| translate}}" formControlName ="_text" class="w-100">
+                  </div>
+               </li>
+               <li class="list-group-item w-100">
+                  <div formGroupName="Province">
+                     {{'Province'| translate}}:
+                     <input placeholder="{{'Province'| translate}}" formControlName ="_text" class="w-100">
+                  </div>
+               </li>
+               <li class="list-group-item w-100">
+                  <div formGroupName="CountryCode">
+                     {{'CountryCode'| translate}}:
+                     <input placeholder="{{'CountryCode'| translate}} Code" formControlName ="_text" class="w-100">
+                  </div>
+               </li>
+            </ul>
+         </li>
+      </ul>
+   </div>
+</div>
+                               

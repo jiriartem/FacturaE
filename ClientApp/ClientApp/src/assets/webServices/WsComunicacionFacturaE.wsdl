@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://www.navarra.es/FacturaElectronica.WsComunicacionFacturaE/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" targetNamespace="http://www.navarra.es/FacturaElectronica.WsComunicacionFacturaE/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://www.navarra.es/FacturaElectronica.WsComunicacionFacturaE/">
+      <s:element name="ConsultarUnidades">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="Rol" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="OficinaContable" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="OrganoGestor" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ConsultarUnidadesResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="ConsultarUnidadesResult" type="tns:ResultadoConsultaUnidades" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ResultadoConsultaUnidades">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Resultado" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="DescripcionError" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Unidades" type="tns:ArrayOfUnidad" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfUnidad">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="Unidad" type="tns:Unidad" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="Unidad">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="DIR3" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Descripcion" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Rol" type="s:int" />
+        </s:sequence>
+      </s:complexType>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="ConsultarUnidadesSoapIn">
+    <wsdl:part name="parameters" element="tns:ConsultarUnidades" />
+  </wsdl:message>
+  <wsdl:message name="ConsultarUnidadesSoapOut">
+    <wsdl:part name="parameters" element="tns:ConsultarUnidadesResponse" />
+  </wsdl:message>
+  <wsdl:portType name="FacturasFacturaESoap">
+    <wsdl:operation name="ConsultarUnidades">
+      <wsdl:input message="tns:ConsultarUnidadesSoapIn" />
+      <wsdl:output message="tns:ConsultarUnidadesSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="FacturasFacturaESoap" type="tns:FacturasFacturaESoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="ConsultarUnidades">
+      <soap:operation soapAction="http://www.navarra.es/FacturaElectronica.WsComunicacionFacturaE/ConsultarUnidades" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="FacturasFacturaESoap12" type="tns:FacturasFacturaESoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="ConsultarUnidades">
+      <soap12:operation soapAction="http://www.navarra.es/FacturaElectronica.WsComunicacionFacturaE/ConsultarUnidades" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="FacturasFacturaE">
+    <wsdl:port name="FacturasFacturaESoap" binding="tns:FacturasFacturaESoap">
+      <soap:address location="FacturasFacturaE/FacturasFacturaE.asmx" />
+    </wsdl:port>
+    <wsdl:port name="FacturasFacturaESoap12" binding="tns:FacturasFacturaESoap12">
+      <soap12:address location="FacturasFacturaE/FacturasFacturaE.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

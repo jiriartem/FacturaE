@@ -1,0 +1,14 @@
+<div [formGroup]="invoicesFormGroup">
+   <h5>{{'InvoiceDetail' | translate }}</h5>
+   <div formGroupName="Invoice">              
+
+         <items formGroupName="Items"></items>
+         
+         <h5>{{'InvoiceTotals' | translate }}</h5>
+         
+         <taxes formGroupNameTaxesOutputs="TaxesOutputs" formGroupNameTaxesWithheld="TaxesWithheld"></taxes>
+
+         <invoiceTotals formGroupName="InvoiceTotals"></invoiceTotals>
+          
+   </div>
+</div>     

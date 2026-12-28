@@ -1,0 +1,57 @@
+<div class="card">
+   <div class="card-header" id="headingInvoiceHeader">
+      <h2 class="mb-0">
+         <button class="btn btn-link btn-block text-left collapsed" type="button" data-toggle="collapse" 
+            data-target="#collapseInvoiceHeader" aria-expanded="false" aria-controls="collapseInvoiceHeader">
+            {{'InvoiceHeader'| translate}}
+         </button>
+      </h2>
+   </div>
+   <div id="collapseInvoiceHeader" class="collapse" aria-labelledby="headingInvoiceHeader" data-parent="#trikitittaInvoice">
+      <div class="card-body">         
+         <div [formGroup]="invoiceHeaderFormGroup">
+            <ul class="list-group list-group-horizontal w-100">
+               <li class="list-group-item w-100">
+                  <div formGroupName="InvoiceNumber">
+                     {{'InvoiceNumber'| translate}}:
+                     <input placeholder="{{'InvoiceNumber'| translate}}" formControlName ="_text" class="w-100 text-right">
+                  </div>
+               </li>
+               <li class="list-group-item w-100">
+                  <div formGroupName="InvoiceSeriesCode">
+                     {{'InvoiceSeriesCode'| translate}}:
+                     <input placeholder="{{'InvoiceSeriesCode'| translate}}" formControlName ="_text" class="w-100 text-right">
+                  </div>
+               </li>
+               <li class="list-group-item w-100">
+                  <div formGroupName="InvoiceDocumentType">
+                     {{'InvoiceDocumentType'| translate}}:
+                     <select class="form-select" formControlName ="_text" disabled class="w-100">
+                        <option>{{'Seleccione' | translate}}</option>
+                        <option selected value="FC">{{'FacturaCompleta' | translate}}</option>
+                     </select>
+                  </div>
+               </li>
+               <li class="list-group-item w-100">
+                  <div formGroupName="InvoiceClass">
+                     {{'InvoiceClass'| translate}}:
+                     <select class="form-select" formControlName ="_text" [(ngModel)]="invoiceClassSelected" class="w-100">
+                        <option>{{'Seleccione' | translate}}</option>
+                        <option selected value="OO">{{'Original' | translate}}</option>
+                        <option value="OR">{{'Rectificativa' | translate}}</option>                        
+                     </select>
+                  </div>
+               </li>
+            </ul>
+            <div *ngIf="invoiceClassSelected == 'OR'">
+               <h6>{{'FacturaRectificada' | translate}}</h6>
+               <ul  class="list-group list-group-horizontal w-100">
+                  <li class="list-group-item w-100">
+                     <corrective formGroupName="Corrective"></corrective>
+                  </li>
+               </ul>
+            </div>
+         </div>
+      </div>
+   </div>
+</div>

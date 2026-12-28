@@ -1,0 +1,27 @@
+<div class="card">
+   <div class="card-header" id="headingSellerParty">
+      <h2 class="mb-0">
+         <button class="btn btn-link btn-block text-left" type="button" data-toggle="collapse" data-target="#collapseSellerParty" 
+            aria-expanded="false" aria-controls="collapseSellerParty">
+            {{'SellerParty'| translate}}
+         </button>
+      </h2>
+   </div>
+   <div id="collapseSellerParty" class="collapse" aria-labelledby="headingSellerParty" data-parent="#trikitittaParties">
+      <div class="card-body">
+                  
+         <div [formGroup]="sellerPartyFormGroup">                                       
+            
+            <taxIdentification formGroupName="TaxIdentification" (tooglePersonTyeCode)="personTypeCode=$event" party="PartiesSellerParty"></taxIdentification>
+
+            <ng-container *ngIf="personTypeCode == 'J'">
+               <legalEntity formGroupName="LegalEntity" [partyPersonTypeCode]="personTypeCode" parentParty_LegalEntity="SellerParty_LegalEntity"></legalEntity>
+            </ng-container>
+            
+            <ng-container *ngIf="personTypeCode == 'F'">
+               <individual formGroupName="Individual" [partyPersonTypeCode]="personTypeCode" parentParty_Individual="SellerParty_Individual"></individual>
+            </ng-container>
+         </div>
+      </div>
+   </div>
+</div>

@@ -1,0 +1,45 @@
+<table class="table table-sm table-bordered" [formGroup]="itemsLineFormGroup">
+  
+   <thead>
+      <tr>                                                                                          
+         <th scope="col">{{'SequenceNumber'| translate}}</th>
+         <th scope="col">{{'ReceiverTransactionReference'| translate}}</th>
+         <th scope="col">{{'ArticleCode'| translate}}</th>
+         <th scope="col">{{'DeliveryNoteNumber'| translate}}</th>                         
+         <th scope="col">{{'DeliveryNoteDate'| translate}}</th>
+      </tr>
+   </thead>
+   
+   <tbody>
+      <td>
+         <div formGroupName="SequenceNumber">
+            <input placeholder="{{'SequenceNumber'| translate}}" formControlName ="_text" class="w-100 text-right">
+         </div>
+      </td>
+      <td>
+         <div formGroupName="ReceiverTransactionReference">
+            <input placeholder="{{'ReceiverTransactionReference'| translate}}" formControlName ="_text" class="w-100 text-right">
+         </div>
+      </td>                                                
+      <td>
+         <div formGroupName="ArticleCode">                              
+            <input placeholder="{{'ArticleCode'| translate}}" formControlName ="_text" class="w-100 text-right">
+         </div>
+      </td>            
+      <ng-container formGroupName="DeliveryNotesReferences">
+         <ng-container formGroupName="DeliveryNote">                                                         
+            <td>
+               <div formGroupName="DeliveryNoteNumber">                              
+                  <input placeholder="{{'DeliveryNoteNumber'| translate}}" formControlName ="_text" class="w-100 text-right">
+               </div>                                    
+            </td>            
+            <td>
+               <div formGroupName="DeliveryNoteDate">                                                                                          
+                  <input type="date" placeholder="{{'SeleccioneFecha' | translate}} " formControlName ="_text"/>
+               </div>
+            </td>
+         </ng-container>
+      </ng-container>
+   </tbody>   
+</table>
+

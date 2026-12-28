@@ -1,0 +1,99 @@
+<h2 *ngIf="modality == 'L'">{{'Batch'| translate}}</h2>
+<div [formGroup]="batchFormGroup">
+   <ul class="list-group list-group-horizontal w-100">
+      <li class="list-group-item w-100">
+         <div class="form-inline mt-2">
+            <ul class="list-group">
+               <li class="list-group-item" *ngIf="modality == 'L'">
+                  <div formGroupName="BatchIdentifier" class="ml-2">
+                     {{'BatchIdentifier'| translate}}:
+                     <input placeholder="BatchIdentifier" formControlName ="_text">
+                  </div>
+               </li>
+               <li class="list-group-item">
+                  <div formGroupName="InvoicesCount" class="ml-2">
+                     {{'InvoicesCount'| translate}}:
+                     <input placeholder="{{'InvoicesCount'| translate}}" formControlName ="_text" class="text-right" disabled>
+                  </div>
+                  <div *ngIf="NsGet.invoicesCount_text.invalid" class="text-danger">
+                     <div *ngIf="NsGet.invoicesCount_text.errors?.['digits']">
+                        {{'RequiredData'| translate}} -- Digits
+                     </div>
+                  </div>
+               </li>
+            </ul>
+         </div>
+      </li>
+      <li class="list-group-item w-100" *ngIf="modality == 'L'">
+         <div class="form-inline mt-2">
+            <ul class="list-group">
+               <li class="list-group-item">
+                  <div formGroupName="TotalInvoicesAmount" class="ml-2 float-right w-100">
+                     <ul class="list-group">
+                        <li class="list-group-item">
+                           <div formGroupName="TotalAmount" class="ml-2 float-right">
+                              {{'TotalInvoicesAmount'| translate}}:
+                              <input placeholder="{{'TotalInvoicesAmount'| translate}}" formControlName ="_text" class="text-right">
+                           </div>
+                        </li>
+                        <li class="list-group-item" *ngIf="NsGet.invoiceCurrencyCode != 'EUR'">
+                           <div formGroupName="EquivalentInEuros" class="ml-2 float-right">
+                              {{'EquivalentInEuros'| translate}}:
+                              <input placeholder="{{'EquivalentInEuros'| translate}}" formControlName ="_text" class="text-right">
+                           </div>
+                        </li>
+                     </ul>
+                  </div>
+               </li>
+               <li class="list-group-item">                                       
+                  <div formGroupName="TotalOutstandingAmount" class="ml-2 float-right w-100">
+                     <ul class="list-group">
+                        <li class="list-group-item">
+                           <div formGroupName="TotalAmount" class="ml-2 float-right">
+                              {{'TotalOutstandingAmount'| translate}}:
+                              <input placeholder="{{'TotalOutstandingAmount'| translate}}" formControlName ="_text" class="text-right">
+                           </div>
+                        </li>
+                        <li class="list-group-item" *ngIf="NsGet.invoiceCurrencyCode != 'EUR'">
+                           <div formGroupName="EquivalentInEuros" class="ml-2 float-right">
+                              {{'EquivalentInEuros'| translate}}:
+                              <input placeholder="{{'EquivalentInEuros'| translate}}" formControlName ="_text" class="text-right">
+                           </div>
+                        </li>
+                     </ul>
+                  </div>
+               </li>
+               <li class="list-group-item">
+                  <div formGroupName="TotalExecutableAmount" class="ml-2 float-right w-100">
+                     <ul class="list-group">
+                        <li class="list-group-item">
+                           <div formGroupName="TotalAmount" class="ml-2 float-right">
+                              {{'TotalExecutableAmount'| translate}}:
+                              <input placeholder="{{'TotalExecutableAmount'| translate}}" formControlName ="_text" class="text-right">
+                           </div>
+                        </li>
+                        <li class="list-group-item" *ngIf="NsGet.invoiceCurrencyCode != 'EUR'">
+                           <div formGroupName="EquivalentInEuros" class="ml-2 float-right">
+                              {{'EquivalentInEuros'| translate}}:
+                              <input placeholder="{{'EquivalentInEuros'| translate}}" formControlName ="_text" class="text-right">
+                           </div>
+                        </li>
+                     </ul>
+                  </div>
+               </li>
+            </ul>
+         </div>
+      </li>                        
+   </ul>
+   <div class="form-inline mt-2">
+      <ul class="list-group w-100">
+         <li class="list-group-item">
+            <div formGroupName="InvoiceCurrencyCode" class="ml-2">
+               {{'InvoiceCurrencyCode'| translate}}:
+               <input placeholder="{{'InvoiceCurrencyCode' | translate}}:" formControlName ="_text" disabled>
+            </div>
+         </li>
+      </ul>
+   </div>
+</div>                  
+

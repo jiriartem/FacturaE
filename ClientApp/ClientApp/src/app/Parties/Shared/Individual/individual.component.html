@@ -1,0 +1,18 @@
+<ng-container *ngIf="partyPersonTypeCode == 'F'">
+<h5>{{'Individual'| translate}}</h5>
+<div [formGroup]="individualFormGroup">
+   <div formGroupName="Name">
+      {{'Name'| translate}}:
+      <input placeholder="{{'Name'| translate}}" formControlName ="_text" class="w-100">
+   </div>
+   <div formGroupName="FirstSurname">
+      {{'FirstSurname'| translate}}:
+      <input placeholder="{{'FirstSurname'| translate}}" formControlName ="_text" class="w-100">
+   </div>
+   <div formGroupName="SecondSurname">
+      {{'SecondSurname'| translate}}:
+      <input placeholder="{{'SecondSurname'| translate}}" formControlName ="_text" class="w-100">
+   </div>
+   <addressInSpain formGroupName="AddressInSpain" addressInSpainByParent="{{parentParty_Individual}}"></addressInSpain>                   
+</div>
+</ng-container>

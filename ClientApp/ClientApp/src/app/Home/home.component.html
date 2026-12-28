@@ -1,0 +1,20 @@
+<p aria-live="polite">{{'FacturaActual' | translate }}: <strong>{{ NFEc.invoiceName }}</strong></p>
+<form [formGroup]="NsFB.invoiceFormGroup" id="invoiceFormGroupId">
+   <div formGroupName="namespace">                  
+      <div class="m-2">
+         <fileHeader formGroupName="FileHeader"></fileHeader>
+      </div>
+      <div class="m-2">
+         <parties formGroupName="Parties"></parties>
+      </div>           
+      <div class="m-2">
+         <invoices formGroupName="Invoices"></invoices>
+      </div>      
+      <div class="m-2">
+         <printToPDF></printToPDF>
+      </div>
+      <div class="m-2">
+         <endExport></endExport>
+      </div>      
+   </div>
+</form>

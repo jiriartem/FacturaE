@@ -1,0 +1,40 @@
+<header>
+  <nav
+    class="navbar navbar-expand-lg navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow "
+  >
+    <div class="container">
+      <a class="navbar-brand" [routerLink]="['/']">{{'Sitetitle' | translate }}</a>
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-toggle="collapse"
+        data-target=".navbar-collapse"
+        aria-label="Toggle navigation"
+        [attr.aria-expanded]="isExpanded"
+        (click)="toggle()"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div
+        class="navbar-collapse collapse d-sm-inline-flex justify-content-end"
+        [ngClass]="{ show: isExpanded }">
+
+      <newFacturaE></newFacturaE>
+        
+      </div>
+    </div>
+
+    <span class="form-inline">
+      <select 
+          class="form-control" 
+          #selectedLang 
+          (change)="switchLang(selectedLang.value)">
+        <option *ngFor="let language of translate.getLangs()" 
+          [value]="language"
+          [selected]="language === translate.currentLang">
+          {{ language }}
+        </option>
+      </select>
+    </span>
+  </nav>
+</header>

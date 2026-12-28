@@ -1,0 +1,58 @@
+<h5>{{'AdministrativeCentres'| translate}}</h5>
+<div [formGroup]="administrativeCentresFormGroup">                           
+   <div formGroupName="AdministrativeCentre">
+      <div *ngFor="let administrativeCentre of NsGet.administrativeCentres.controls; let i=index; " name="administrativeCentre" (change)="administrativeCentreChanged(i, $event)">   
+         <ul class="list-group list-group-vertical w-100" [hidden]="!((i==0) || ((cSelectedOption != null) && (cSelectedOption[i-1] !== '')))">            
+            <li class="list-group-item">
+               <div [formGroupName]="i">
+                  <h6>{{'AdministrativeCentre' + (i+1) | translate}}</h6>
+                  
+                  <div *ngShow="detailed">
+                     <ul class="list-group list-group-horizontal w-100">
+                        <li class="list-group-item">
+                           <div formGroupName="CentreCode">
+                              {{'CentreCode'| translate}}:
+                              <input placeholder="{{'CentreCode'| translate}}" formControlName ="_text" (change)="centreCodeChanged(i)">                           
+                           </div>
+                        </li>
+                        <li class="list-group-item">
+                           <div formGroupName="RoleTypeCode">
+                              {{'RoleTypeCode'| translate}}:
+                              <select class="form-select" name="roleTypeCode_{{i}}" formControlName ="_text" disabled>
+                                 <option selected>{{'Seleccione' | translate}}</option>
+                                 <option value="01">{{'Receptor' | translate}}</option>
+                                 <option value="02">{{'Pagador' | translate}}</option>
+                                 <option value="03">{{'Comprador' | translate}}</option>
+                                 <option value="04">{{'Cobrador' | translate}}</option>
+                                 <option value="05">{{'Fiscal' | translate}}</option>
+                              </select>
+                           </div>
+                        </li>
+                        <li class="list-group-item w-100">
+                           <div formGroupName="Name">
+                              {{'Name'| translate}}:
+                              <input placeholder="{{'Name'| translate}}" formControlName ="_text" class="w-100">
+                           </div>
+                        </li>
+                     </ul>
+                  </div>
+                  
+                  <div *ngShow="detailed">
+                     <h3>{{'Address'| translate}}</h3>
+                     <addressInSpain  formGroupName="AddressInSpain" addressInSpainByParent="BuyerParty_AdministrativeCentres_AdministrativeCentre" i_caseAdministrativeCentres="{{i}}"></addressInSpain>
+                  </div>                  
+                  
+                  <div formGroupName="CentreDescription" *ngIf="((centres != null) && (centres[i] != null))">
+                     <select class="form-select w-100" name="centreDescription{{i}}" formControlName ="_text" [(ngModel)]="cSelectedOption[i]" (change)="centreCodeChanged(i, $event)">                              
+                        <option *ngFor="let centre of centres[i]; let c = index" [value]="centres[i][c].centreCode">
+                          {{centres[i][c].centreDescription}}
+                        </option>
+                      </select>
+                  </div>
+                  <div>{{NsGet.administrativeCentres.controls[n]}}</div>
+               </div>
+            </li>
+         </ul>
+      </div>
+   </div>   
+</div>

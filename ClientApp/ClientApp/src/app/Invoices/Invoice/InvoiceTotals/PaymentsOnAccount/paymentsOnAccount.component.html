@@ -1,0 +1,56 @@
+<ng-container [formGroup]="paymentsOnAccountFormGroup">                                                               
+   <ng-container formGroupName="PaymentOnAccount">
+      <table class="table table-sm table-bordered">
+         <thead [hidden]="(NsGet.paymentsOnAccountLength() == 0)">
+            <tr>
+               <th scope="col">{{'PaymentOnAccountDate' | translate}}</th>                                  
+               <th scope="col">{{'PaymentOnAccountAmount'| translate}}</th>                         
+               <th scope="col">{{'Delete'| translate}}</th>
+               <th scope="col">{{'Add'| translate}}</th>
+            </tr>
+         </thead>
+         <tbody>
+            <ng-container *ngFor="let paymentonaccount of NsGet.paymentsOnAccountControls(); let p=index" name="{{formGroupName}}">                                              
+               <ng-container [formGroupName]="p">
+                  <tr>
+                     <th>                        
+                        <div formGroupName="PaymentOnAccountDate">                                                     
+                           <input type="date" placeholder="{{'SeleccioneFecha' | translate}} " 
+                              [ngModel]="paymentOnAccountDate  | date:'dd-mm-yyyy'" formControlName ="_text"/>
+                        </div>                                                                                                                                                                              
+                     </th>                     
+                     <td>                                                                        
+                        <div formGroupName="PaymentOnAccountAmount">      
+                           <input placeholder="{{'PaymentOnAccountAmount'| translate}}" formControlName ="_text" class="w-100 text-right"
+                              mask="separator.2" thousandSeparator="." [allowNegativeNumbers]="false">
+                        </div>
+                     </td>
+                     <td>
+                        <button type="button" class="btn btn-warning btn-sm" (click)="Nsfg.removePaymentOnAccount(p)">
+                           {{'Delete'| translate}}
+                           <i-bs name="file-minus" width="20" height="20"></i-bs>
+                        </button>
+                     </td>
+                     <td colspan="2" [hidden]="p != (NsGet.paymentsOnAccountLength()-1)">                                                              
+                        <button type="button" class="btn btn-info btn-sm" (click)="Nsfg.addPaymentOnAccount()">
+                           {{'Add'| translate}}
+                           <i-bs name="file-plus" width="20" height="20"></i-bs>
+                        </button>                                                    
+                     </td>
+                  </tr>
+               </ng-container>
+            </ng-container>
+         </tbody>
+         <tfoot>
+            <tr>               
+               <td colspan="2" [hidden]="NsGet.paymentsOnAccountLength() > 0">
+                  <button type="button" class="btn btn-info btn-sm" (click)="Nsfg.addPaymentOnAccount()">
+                     {{'AddPaymentOnAccount'| translate}}
+                     <i-bs name="file-plus" width="20" height="20"></i-bs>
+                  </button>
+               </td>
+            </tr>                                              
+         </tfoot>
+      </table>      
+   </ng-container>
+</ng-container>

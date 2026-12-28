@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <soap:Body>
+    <ConsultarUnidadesResponse xmlns="http://www.navarra.es/FacturaElectronica.WsComunicacionFacturaE/">
+      <ConsultarUnidadesResult>
+        <Resultado>0</Resultado>
+        <DescripcionError/>
+        <Unidades>
+          <Unidad>
+            <DIR3>GE0001267</DIR3>
+            <Descripcion>SERVICIO DE CONTABILIDAD</Descripcion>
+            <Rol>1</Rol>
+          </Unidad>
+        </Unidades>
+      </ConsultarUnidadesResult>
+    </ConsultarUnidadesResponse>
+  </soap:Body>
+</soap:Envelope>

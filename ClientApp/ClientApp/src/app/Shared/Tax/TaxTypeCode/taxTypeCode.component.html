@@ -1,0 +1,23 @@
+<div [formGroup]="taxTypeCodeFormGroup">   
+   <select class="form-select" formControlName ="_text" class="w-100" [attr.disabled]="isDisabled">
+      <!--TaxOutputs-->
+      <option *ngIf="isTaxOutput" value="01" selected>IVA</option>
+      <option *ngIf="isTaxOutput" value="02">IPSI</option>
+      <option *ngIf="isTaxOutput" value="03">IGIC</option>
+      <option *ngIf="isTaxOutput" value="05">Otro</option>
+      <option *ngIf="isTaxOutput" value="06">ITPAJD</option>
+      <option *ngIf="isTaxOutput" value="07">IE</option>
+      <option *ngIf="isTaxOutput" value="08">Ra</option>
+      <option *ngIf="isTaxOutput" value="09">IGTECM</option>
+      <option *ngIf="isTaxOutput" value="10">IECDPCAC</option>
+      <option *ngIf="isTaxOutput" value="11">IIIMAB</option>
+      <option *ngIf="isTaxOutput" value="12">ICIO</option>
+      <option *ngIf="isTaxOutput" value="13">MVDN</option>
+      <option *ngIf="isTaxOutput" value="14">IMSN</option>
+      <option *ngIf="isTaxOutput" value="15">IMGSN</option>
+      <option *ngIf="isTaxOutput" value="16">IMPN</option>
+
+      <!--TaxWithheld-->
+      <option *ngIf="!isTaxOutput" value="01">IRPF</option>
+   </select>
+</div>

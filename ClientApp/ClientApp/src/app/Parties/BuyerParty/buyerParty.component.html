@@ -1,0 +1,24 @@
+<div class="card">
+   <div class="card-header" id="headingBuyerParty">
+      <h2 class="mb-0">
+         <button class="btn btn-link btn-block text-left" type="button" data-toggle="collapse" data-target="#collapseBuyerParty" 
+            aria-expanded="false" aria-controls="collapseBuyerParty">
+            {{'BuyerParty'| translate}}
+         </button>
+      </h2>
+   </div>
+   <div id="collapseBuyerParty" class="collapse" aria-labelledby="headingBuyerParty" data-parent="#trikitittaParties">
+      <div class="card-body">
+         
+         <div [formGroup]="buyerPartyFormGroup">                                                            
+            
+            <administrativeCentres formGroupName="AdministrativeCentres"></administrativeCentres>
+
+            <taxIdentification formGroupName="TaxIdentification" (tooglePersonTyeCode)="personTypeCode=$event" party="PartiesBuyerParty"></taxIdentification>
+            
+            <legalEntity formGroupName="LegalEntity" [partyPersonTypeCode]="personTypeCode" parentParty_LegalEntity="BuyerParty_LegalEntity"></legalEntity>
+            
+         </div>
+      </div>
+   </div>
+</div>

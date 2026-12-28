@@ -1,0 +1,4 @@
+<div [formGroup]="taxRateFormGroup">   
+   <input placeholder="{{'TaxRate'| translate}}" formControlName ="_text" class="w-100 text-right"
+       [attr.disabled]="isDisabled" mask="separator.2" thousandSeparator="." [allowNegativeNumbers]="false">
+</div>

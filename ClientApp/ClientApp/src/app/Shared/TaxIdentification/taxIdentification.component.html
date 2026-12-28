@@ -1,0 +1,62 @@
+<h6 [hidden]="hideHeader()">{{'TaxIdentification'| translate}}</h6>
+<div [formGroup]="taxIdentificationFormGroup" roleTypeCode="form-inline mt-2">
+   <div class="form-inline">
+      <ul class="list-group list-group-horizontal w-100">
+         <li class="list-group-item" [hidden]="hideOption()">
+            <div formGroupName="PersonTypeCode">
+               {{'PersonTypeCode'| translate}}:
+               <!-- Bug en el segundo caso al cargar valores no se ven reflejados en la UI si tiene ng-model, y si lo quitas no se puede hacer el change-->                                           
+               <select *ngIf="(party=='PartiesBuyerParty' || party=='PartiesSellerParty')" [(ngModel)]="partyPersonTypeCode" (change)="changePersonTypeCode()" class="form-select" formControlName ="_text">               
+                  <option selected [hidden]="hideOption()">{{'Seleccione' | translate}}</option>
+                  <option value="F" [hidden]="hideOption()">{{'Fisica' | translate}}</option>
+                  <option value="J">{{'Juridica' | translate}}</option>                                                
+               </select>
+               <select *ngIf="!(party=='PartiesBuyerParty' || party=='PartiesSellerParty')" class="form-select" formControlName ="_text">               
+                  <option selected [hidden]="hideOption()">{{'Seleccione' | translate}}</option>
+                  <option value="F" [hidden]="hideOption()">{{'Fisica' | translate}}</option>
+                  <option value="J">{{'Juridica' | translate}}</option>                                                
+               </select>               
+            </div>
+            <div *ngIf="(party=='PartiesBuyerParty' && NsGet.buyerPartyPersonTypeCode_text.invalid) || (party=='PartiesSellerParty' && NsGet.sellerPartyPersonTypeCode_text.invalid)" class="text-danger">
+               <div *ngIf="(party=='PartiesBuyerParty' && NsGet.buyerPartyPersonTypeCode_text.errors?.['selectedValueNotAllowed']) || (party=='PartiesSellerParty' && NsGet.sellerPartyPersonTypeCode_text.errors?.['selectedValueNotAllowed'])">
+                  {{'RequiredData'| translate}}
+               </div>
+            </div>
+         </li>
+         <li class="list-group-item" [hidden]="hideOption()">
+            <div formGroupName="ResidenceTypeCode">
+               {{'ResidenceTypeCode'| translate}}:
+               <!-- Bug en el segundo caso al cargar valores no se ven reflejados en la UI si tiene ng-model, y si lo quitas no se puede hacer el change-->     
+               <select *ngIf="(party=='PartiesBuyerParty' || party=='PartiesSellerParty')" class="form-select" [(ngModel)]="residenceTypeCode" formControlName ="_text">
+                  <option [hidden]="hideOption()">{{'Seleccione' | translate}}</option>
+                  <option selected value="R">{{'Residente' | translate}}</option>
+                  <option value="U" [hidden]="hideOption()">{{'Residente en la Unión Europea' | translate}}</option>
+                  <option value="E" [hidden]="hideOption()">{{'Extranjero' | translate}}</option>
+               </select>
+               <select *ngIf="!(party=='PartiesBuyerParty' || party=='PartiesSellerParty')" class="form-select" formControlName ="_text">
+                  <option [hidden]="hideOption()">{{'Seleccione' | translate}}</option>
+                  <option selected value="R">{{'Residente' | translate}}</option>
+                  <option value="U" [hidden]="hideOption()">{{'Residente en la Unión Europea' | translate}}</option>
+                  <option value="E" [hidden]="hideOption()">{{'Extranjero' | translate}}</option>
+               </select>
+            </div>
+            <div *ngIf="NsGet.residenceTypeCode_text.invalid" class="text-danger">
+               <div *ngIf="NsGet.residenceTypeCode_text.errors?.['selectedValueNotAllowed']">
+                  {{'RequiredData'| translate}}
+               </div>
+            </div>
+         </li>
+         <li class="list-group-item">
+            <div formGroupName="TaxIdentificationNumber">
+               {{'TaxIdentificationNumber'| translate}}:    
+               <input placeholder="{{'TaxIdentificationNumber'| translate}}" formControlName ="_text">
+            </div>
+            <div *ngIf="(party=='PartiesBuyerParty' && NsGet.buyerTaxIdentificationNumber_text.invalid) || (party=='PartiesSellerParty' && NsGet.sellerTaxIdentificationNumber_text.invalid)" class="text-danger">
+               <div *ngIf="(party=='PartiesBuyerParty' && NsGet.buyerTaxIdentificationNumber_text.errors?.['validateNIF'] == false) || (party=='PartiesSellerParty' && NsGet.sellerTaxIdentificationNumber_text.errors?.['validateNIF'] == false)">
+                  {{'NotValidated'| translate}}
+               </div>
+            </div>
+         </li>
+      </ul>
+   </div>
+</div>

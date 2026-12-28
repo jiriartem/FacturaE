@@ -1,0 +1,56 @@
+<h5>{{'FileHeader'| translate}}</h5>
+<div [formGroup]="fileHeaderFormGroup">
+   <div class="form-inline">
+      <ul class="list-group list-group-horizontal w-100">
+         <li class="list-group-item w-100" *ngShow="false">
+            <div formGroupName="SchemaVersion" class="ml-2">
+               {{'SchemaVersion'| translate}}:
+               <input placeholder="{{'SchemaVersion'| translate}}" formControlName ="_text" disabled>
+            </div>
+            <div *ngIf="NsGet.schemaVersion_text.invalid" class="text-danger">
+               <div *ngIf="NsGet.schemaVersion_text.hasError('required')">
+                  {{'RequiredData'| translate}}
+               </div>
+            </div>
+         </li>
+         <li class="list-group-item w-100" *ngShow="false">
+            <div formGroupName="Modality" class="ml-2">
+               {{'Modality'| translate}}:
+               <select class="form-select" [(ngModel)]="modality" formControlName ="_text" disabled>
+                  <option selected>{{'Seleccione' | translate}}</option>
+                  <option value="I">{{'Individual' | translate}}</option>
+                  <option value="L">{{'Lote' | translate}}</option>
+               </select>
+            </div>
+            <div *ngIf="NsGet.modality_text.invalid" class="text-danger">
+               <div *ngIf="NsGet.modality_text.hasError('required')">
+                  {{'RequiredData'| translate}}
+               </div>
+            </div>
+         </li>
+         <li class="list-group-item w-100">
+            <div formGroupName="InvoiceIssuerType" class="ml-2">
+               {{'InvoiceIssuerType'| translate}}:
+               <select class="form-select" [(ngModel)]="invoiceIssuerType" formControlName ="_text">
+                  <option value="{{'Seleccione' | translate}}" selected>{{'Seleccione' | translate}}</option>
+                  <option value="EM">{{'Emisor' | translate}}</option>
+                  <option value="TE">{{'Tercero' | translate}}</option>
+                  <option value="RE" disabled>{{'Receptor' | translate}}</option>
+               </select>
+            </div>
+            <div *ngIf="NsGet.invoiceIssuerType_text.invalid" class="text-danger">
+               <div *ngIf="NsGet.invoiceIssuerType_text.errors?.['selectedValueNotAllowed']">
+                  {{'RequiredData'| translate}}
+               </div>
+            </div>
+         </li>                  
+      </ul>
+   </div>
+   
+   <batch formGroupName="Batch" modality="{{modality}}" *ngShow="false"></batch>
+   
+   <invoiceHeader formGroupName="InvoiceHeader"></invoiceHeader>
+  
+   <invoiceIssueData formGroupName="InvoiceIssueData"></invoiceIssueData>
+
+</div> 

@@ -1,0 +1,62 @@
+<ng-container [formGroup]="generalSurchargesFormGroup">                                                               
+   <ng-container formGroupName="Charge">
+      <table class="table table-sm table-bordered">
+         <thead [hidden]="(NsGet.generalSurchargesLength() == 0)">
+            <tr>
+               <th scope="col">{{'ChargeReason' | translate}}</th>            
+               <th scope="col">{{'ChargeRate'| translate}}</th>            
+               <th scope="col">{{'ChargeAmount'| translate}}</th>                         
+               <th scope="col">{{'Delete'| translate}}</th>
+               <th scope="col">{{'Add'| translate}}</th>
+            </tr>
+         </thead>
+         <tbody>
+            <ng-container *ngFor="let charge of NsGet.generalSurchargesControls(); let gc=index" name="{{formGroupName}}">                                              
+               <ng-container [formGroupName]="gc">
+                  <tr>
+                     <th>                        
+                        <div formGroupName="ChargeReason">                           
+                           <textarea placeholder="{{'ChargeReason'| translate}}" formControlName ="_text" class="w-100"></textarea>
+                        </div>                                                                                                                                                                              
+                     </th>
+                     <td>                        
+                        <div formGroupName="ChargeRate">      
+                           <input placeholder="{{'ChargeRate'| translate}}" formControlName ="_text" class="w-100 text-right"
+                              mask="separator.2" thousandSeparator="." [allowNegativeNumbers]="false">
+                        </div>
+                     </td>                     
+                     <td>                                                                        
+                        <div formGroupName="ChargeAmount">      
+                           <input placeholder="{{'ChargeAmount'| translate}}" formControlName ="_text" class="w-100 text-right"
+                              mask="separator.2" thousandSeparator="." [allowNegativeNumbers]="false" disabled>
+                        </div>
+                     </td>
+                     <td>
+                        <button type="button" class="btn btn-warning btn-sm" (click)="Nsfg.removeGeneralCharge(gc)">
+                           {{'Delete'| translate}}
+                           <i-bs name="file-minus" width="20" height="20"></i-bs>
+                        </button>
+                     </td>
+                     <td colspan="2" [hidden]="gc != (NsGet.generalSurchargesLength()-1)">                                                              
+                        <button type="button" class="btn btn-info btn-sm" (click)="Nsfg.addGeneralCharge()">
+                           {{'Add'| translate}}
+                           <i-bs name="file-plus" width="20" height="20"></i-bs>
+                        </button>                                                    
+                     </td>
+                  </tr>
+               </ng-container>
+            </ng-container>
+         </tbody>
+         <tfoot>
+            <tr>               
+               <td colspan="2" [hidden]="NsGet.generalSurchargesLength() > 0">
+                  <button type="button" class="btn btn-info btn-sm" (click)="Nsfg.addGeneralCharge()">
+                     {{'AddCharge'| translate}}
+                     <i-bs name="file-plus" width="20" height="20"></i-bs>
+                  </button>
+               </td>
+            </tr>                                              
+         </tfoot>
+      </table>      
+   </ng-container>
+</ng-container>

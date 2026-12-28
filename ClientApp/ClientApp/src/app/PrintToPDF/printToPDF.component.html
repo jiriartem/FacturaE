@@ -1,0 +1,28 @@
+<h5>{{'Previsualizar'| translate}}</h5>
+<div class="accordion" id="trikitittaPDF">
+   <div class="card">
+      <div class="card-header" id="headingFive">
+         <h2 class="mb-0">
+            <button class="btn btn-link btn-block text-left collapsed" type="button" (click)="PDFTc.transformXML()" data-toggle="collapse"
+                  data-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive">
+                  {{'EnFormatoPDF'| translate}}
+            </button>
+         </h2>
+      </div>
+      <div id="collapseFive" class="collapse" aria-labelledby="headingFive" data-parent="#trikitittaPDF">
+         <div class="card-body">
+            <ul class="list-group">
+               <li class="list-group-item">               
+                  <button type="button" class="btn btn-success" (click)="printToPdf()">{{'ImprimirPDF'| translate}}</button>
+               </li>
+               <li class="list-group-item">
+                  <div class="container">
+                     <div id="pdfTable" #pdfTable>
+                     </div>
+                  </div>
+               </li>
+            </ul>
+         </div>
+      </div>
+   </div>
+</div>
