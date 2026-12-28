@@ -14,12 +14,12 @@ import { CurrencyMaskInputMode, NgxCurrencyModule } from "ngx-currency";
 import { NgxBootstrapIconsModule, allIcons } from 'ngx-bootstrap-icons';
 
 import { AppComponent } from './app.component';
-import { NavMenuComponent } from './nav-menu/nav-menu.component';
-import { HomeComponent } from './home/home.component';
+import { NavMenuComponent } from './Nav-menu/nav-menu.component';
+import { HomeComponent } from './Home/home.component';
 import { NewFacturaEComponent } from './NewFacturaE/new-facturae.component';
 import { FileHeaderComponent } from './FileHeader/fileHeader.component';
 import { PartiesComponent } from './Parties/parties.component';
-import { InvoicesComponent } from './Invoices/Invoices.component';
+import { InvoicesComponent } from './Invoices/invoices.component';
 import { PrintToPDFComponent } from './PrintToPDF/printToPDF.component';
 import { PDFTableComponent } from './PDFTable/PDFTable.component';
 import { EndExportComponent } from './EndExport/endExport.component';
